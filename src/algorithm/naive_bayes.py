@@ -1,12 +1,15 @@
+import pickle
+from pathlib import Path
 import numpy as np
 
 
 class GaussianNaiveBayes:
 
-    def __init__(self, var_smoothing: float = 1e-9): #pastiin dulu kalau nilai smoothing < 0 
+    def __init__(self, var_smoothing: float = 1e-9):
+        # Pastikan nilai var_smoothing > 0 agar tidak terjadi pembagian nol
         if var_smoothing <= 0:
             raise ValueError("var_smoothing harus lebih besar dari 0.")
-        self.var_smoothing = var_smoothing #Menyimpan parameter var_smoothing ke dalam objek model, supaya nilainya bisa dipakai saat training (fit())
+        self.var_smoothing = var_smoothing
         self.classes = None
         self.log_class_prior = None
         self.feature_mean = None
@@ -29,7 +32,7 @@ class GaussianNaiveBayes:
             raise ValueError("X masih mengandung nilai kosong atau tidak valid.")
         if not np.all(np.isfinite(y)):
             raise ValueError("y mengandung nilai yang tidak valid.")
-        
+
         self.classes, class_counts = np.unique(y, return_counts=True)
 
         n_classes = len(self.classes)
@@ -41,12 +44,14 @@ class GaussianNaiveBayes:
         self.feature_variance = np.zeros(
             (n_classes, self.n_features), dtype=np.float64
         )
+
         max_feature_variance = np.var(X, axis=0).max()
         smoothing_value = (
             self.var_smoothing * max_feature_variance
             if max_feature_variance > 0
             else self.var_smoothing
         )
+
         for class_idx, class_label in enumerate(self.classes):
             class_data = X[y == class_label]
             self.feature_mean[class_idx, :] = np.mean(
@@ -77,10 +82,10 @@ class GaussianNaiveBayes:
             raise ValueError(
                 "X mengandung nilai kosong atau tidak valid."
             )
-            
+
         n_samples = X.shape[0]
         n_classes = len(self.classes)
-        
+
         class_scores = np.zeros(
             (n_samples, n_classes), dtype=np.float64
         )
@@ -117,5 +122,19 @@ class GaussianNaiveBayes:
         best_class_indices = np.argmax(class_scores, axis=1)
         return self.classes[best_class_indices]
 
+    def save(self, filepath):
+        filepath = Path(filepath)
+        filepath.parent.mkdir(parents=True, exist_ok=True)
+        with open(filepath, "wb") as f:
+            pickle.dump(self, f)
 
-    
+    @classmethod
+    def load(cls, filepath):
+        filepath = Path(filepath)
+        if not filepath.exists():
+            raise FileNotFoundError(f"File model tidak ditemukan: {filepath}")
+        with open(filepath, "rb") as f:
+            model = pickle.load(f)
+        if not isinstance(model, cls):
+            raise TypeError(f"Objek yang dimuat bukan instance dari {cls.__name__}.")
+        return model
