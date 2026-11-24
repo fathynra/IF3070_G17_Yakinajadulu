@@ -61,3 +61,50 @@ class GaussianNaiveBayes:
             )
         return self
 
+    def _calculate_log_posterior(self, X):
+        if self.classes is None:
+            raise ValueError("Model harus dilatih menggunakan fit() terlebih dahulu.")
+
+        X = np.asarray(X, dtype=np.float64)
+        
+        n_samples = X.shape[0]
+        n_classes = len(self.classes)
+        
+        class_scores = np.zeros(
+            (n_samples, n_classes), dtype=np.float64
+        )
+
+        for class_idx in range(n_classes):
+            prior = self.log_class_prior[class_idx]
+            mean = self.feature_mean[class_idx, :]
+            variance = self.feature_variance[class_idx, :]
+
+            log_constant = -0.5 * np.sum(
+                np.log(2.0 * np.pi * variance)
+            )
+
+            log_squared_difference = -0.5 * np.sum(
+                ((X - mean) ** 2) / variance,
+                axis=1
+            )
+
+            log_likelihood = log_constant + log_squared_difference
+
+            class_scores[:, class_idx] = prior + log_likelihood
+        return class_scores
+
+    def predict_proba(self, X):
+        class_scores = self._calculate_log_posterior(X)
+        max_scores = np.max(class_scores, axis=1, keepdims=True)
+        unnormalized_probs = np.exp(class_scores - max_scores)
+        probabilities = (
+            unnormalized_probs /
+            np.sum(unnormalized_probs, axis=1, keepdims=True)
+        )
+
+        return probabilities
+
+    def predict(self, X):
+        class_scores = self._calculate_log_posterior(X)
+        best_class_indices = np.argmax(class_scores, axis=1)
+        return self.classes[best_class_indices]
