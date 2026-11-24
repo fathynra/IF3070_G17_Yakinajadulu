@@ -34,9 +34,7 @@ class GaussianNaiveBayes:
 
         n_classes = len(self.classes)
         self.n_features = X.shape[1]
-
         self.log_class_prior = np.log(class_counts / len(y))
-
         self.feature_mean = np.zeros(
             (n_classes, self.n_features), dtype=np.float64
         )
@@ -44,13 +42,11 @@ class GaussianNaiveBayes:
             (n_classes, self.n_features), dtype=np.float64
         )
         max_feature_variance = np.var(X, axis=0).max()
-
         smoothing_value = (
             self.var_smoothing * max_feature_variance
             if max_feature_variance > 0
             else self.var_smoothing
         )
-
         for class_idx, class_label in enumerate(self.classes):
             class_data = X[y == class_label]
             self.feature_mean[class_idx, :] = np.mean(
@@ -63,10 +59,25 @@ class GaussianNaiveBayes:
 
     def _calculate_log_posterior(self, X):
         if self.classes is None:
-            raise ValueError("Model harus dilatih menggunakan fit() terlebih dahulu.")
+            raise ValueError(
+                "Model harus dilatih menggunakan fit() terlebih dahulu."
+            )
 
         X = np.asarray(X, dtype=np.float64)
-        
+
+        if X.ndim != 2:
+            raise ValueError("X harus berupa data dua dimensi.")
+        if X.shape[1] != self.n_features:
+            raise ValueError(
+                "Jumlah fitur X tidak sesuai dengan data training."
+            )
+        if X.shape[0] == 0:
+            raise ValueError("Data prediksi tidak boleh kosong.")
+        if not np.all(np.isfinite(X)):
+            raise ValueError(
+                "X mengandung nilai kosong atau tidak valid."
+            )
+            
         n_samples = X.shape[0]
         n_classes = len(self.classes)
         
@@ -87,9 +98,7 @@ class GaussianNaiveBayes:
                 ((X - mean) ** 2) / variance,
                 axis=1
             )
-
             log_likelihood = log_constant + log_squared_difference
-
             class_scores[:, class_idx] = prior + log_likelihood
         return class_scores
 
@@ -101,10 +110,12 @@ class GaussianNaiveBayes:
             unnormalized_probs /
             np.sum(unnormalized_probs, axis=1, keepdims=True)
         )
-
         return probabilities
 
     def predict(self, X):
         class_scores = self._calculate_log_posterior(X)
         best_class_indices = np.argmax(class_scores, axis=1)
         return self.classes[best_class_indices]
+
+
+    
