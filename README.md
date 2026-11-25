@@ -32,6 +32,8 @@ Beberapa constraint yang diperhatikan dalam pencarian solusi adalah:
 ## Authors
 | No | Nama | NIM | Kontribusi |
 | --- | --- | --- | --- |
-| 1 |  **Fathimah Nurhumaida Ramadhani** | 18223052 | **something** | 
+| 1 | **Fathimah Nurhumaida Ramadhani** | 18223052 | **something** |
 | 2 | **Laras Hati Mahendra** | 18223118 | **something** |
-| 3 | **Tyara Penelope Lumban Gaol** | 18224122 | **something** |
+| 3 | **Daniel Wicaksana Godjali** | 18224114 | **something** |
+| 4 | **Muhammad Arkan Dhaifullah** | 18224116 | **something** |
+| 5 | **Tyara Penelope Lumban Gaol** | 18224122 | **something** |
