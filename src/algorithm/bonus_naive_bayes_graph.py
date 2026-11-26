@@ -1,29 +1,25 @@
 import pickle
 import sys
 import textwrap
-from pathlib import Path
-
 import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+from pathlib import Path
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import train_test_split
+from naive_bayes import GaussianNaiveBayes
 
-# Pastikan path bekerja dari direktori mana pun
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parents[1] if SCRIPT_DIR.name == "algorithm" else SCRIPT_DIR.parent
 for candidate in [SCRIPT_DIR, PROJECT_ROOT, PROJECT_ROOT / "src" / "algorithm"]:
     if str(candidate) not in sys.path:
         sys.path.insert(0, str(candidate))
 
-from naive_bayes import GaussianNaiveBayes
-
-
 def wrap_label(name: str, width: int = 15) -> str:
     return "\n".join(textwrap.wrap(name.replace("_", " ").title(), width=width))
-
 
 def get_category(name: str) -> str:
     url_kw = ("url", "hostname", "kata", "path", "panjang")
@@ -34,7 +30,6 @@ def get_category(name: str) -> str:
         return "Domain"
     return "Konten"
 
-
 def plot_bayesian_network_graph(
     csv_path: Path = PROJECT_ROOT / "src" / "dataset" / "klasifikasi_phishing" / "train.csv",
     model_path: Path = PROJECT_ROOT / "output" / "gnb_graph_model.pkl",
@@ -42,7 +37,6 @@ def plot_bayesian_network_graph(
     top_n_features: int = 12,
     corr_threshold: float = 0.25,
 ):
-    # 1. Muat dataset & pisahkan fitur numerik
     df = pd.read_csv(csv_path)
     feature_df = df.drop(columns=["id", "target"], errors="ignore").select_dtypes(include=[np.number])
     feature_names = list(feature_df.columns)
@@ -52,12 +46,10 @@ def plot_bayesian_network_graph(
         feature_df, y, test_size=0.2, random_state=42, stratify=y
     )
 
-    # 2. Imputasi median hanya pada train (mencegah data leakage)
     imputer = SimpleImputer(strategy="median")
     X_train = imputer.fit_transform(X_train_raw)
     X_val = imputer.transform(X_val_raw)
 
-    # 3. Latih model, simpan & muat ulang dengan pickle
     model = GaussianNaiveBayes(var_smoothing=1e-9)
     model.fit(X_train, y_train)
 
@@ -71,7 +63,6 @@ def plot_bayesian_network_graph(
     y_probs = loaded_model.predict_proba(X_val)[:, 1]
     auc_score = roc_auc_score(y_val, y_probs)
 
-    # 4. Pilih Top-N fitur berdasarkan Fisher Discriminant Ratio dari model terlatih
     mean_diff = np.abs(loaded_model.feature_mean[1] - loaded_model.feature_mean[0])
     var_sum = loaded_model.feature_variance[1] + loaded_model.feature_variance[0]
     fisher_score = mean_diff / (np.sqrt(var_sum) + 1e-9)
@@ -79,7 +70,6 @@ def plot_bayesian_network_graph(
     top_idx = np.argsort(fisher_score)[::-1][:top_n_features]
     top_names = [feature_names[i] for i in top_idx]
 
-    # 5. Hitung probabilitas P(fitur tinggi | Phishing) untuk label node
     node_probs = {}
     for i in top_idx:
         col_vals = X_train[:, i]
@@ -93,7 +83,6 @@ def plot_bayesian_network_graph(
 
     target_prior = float(np.mean(y_train == 1))
 
-    # 6. Bangun edge DAG antarfitur (|r| >= corr_threshold) dan edge fitur -> target
     X_top = X_train[:, top_idx]
     corr_mat = np.corrcoef(X_top, rowvar=False)
     feat_edges = []
@@ -107,7 +96,6 @@ def plot_bayesian_network_graph(
     target_node = "Target (Phishing)"
     target_edges = [(name, target_node) for name in top_names]
 
-    # 7. Atur posisi node per klaster kategori agar rapi dan tidak saling bertumpuk
     cat_colors = {
         "URL": "#90EE90",
         "Konten": "#FFA500",
@@ -132,13 +120,11 @@ def plot_bayesian_network_graph(
         pos[n] = c
     pos[target_node] = (0.5, -2.5)
 
-    # 8. Plot graf Bayesian Network
     fig, ax = plt.subplots(figsize=(14, 10), dpi=300)
     ax.set_xlim(-5.8, 5.8)
     ax.set_ylim(-4.8, 4.8)
     ax.axis("off")
 
-    # Edge Fitur -> Target
     for src, dst in target_edges:
         x1, y1 = pos[src]
         x2, y2 = pos[dst]
@@ -158,7 +144,6 @@ def plot_bayesian_network_graph(
             zorder=1,
         )
 
-    # Edge Antarfitur
     for src, dst, r in feat_edges:
         x1, y1 = pos[src]
         x2, y2 = pos[dst]
@@ -180,7 +165,6 @@ def plot_bayesian_network_graph(
             zorder=2,
         )
 
-    # Node Fitur
     for name in top_names:
         x, y_coord = pos[name]
         color = cat_colors[get_category(name)]
@@ -194,7 +178,6 @@ def plot_bayesian_network_graph(
             ha="center", va="center", fontsize=8.5, color="#222222", zorder=4
         )
 
-    # Node Target
     tx, ty = pos[target_node]
     ax.scatter(tx, ty, s=5800, color=cat_colors["Target"], edgecolors="#8B0000", linewidths=2.2, zorder=3)
     ax.text(

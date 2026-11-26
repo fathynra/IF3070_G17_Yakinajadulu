@@ -1,14 +1,3 @@
-"""
-Skrip Pengujian dan Evaluasi Gaussian Naive Bayes (From Scratch vs Scikit-Learn)
-Dataset: Klasifikasi Phishing Website (Train.csv)
-
-Memenuhi:
-- Spesifikasi Poin 3: Implementasi Naive Bayes from scratch
-- Spesifikasi Poin 4: Perbandingan dengan Scikit-Learn GaussianNB
-- Spesifikasi Poin 6: Mekanisme Save dan Load Model
-- Evaluasi Waktu Eksekusi (fit & predict) dan Metrik Komprehensif
-"""
-
 import os
 import sys
 from pathlib import Path
@@ -18,7 +7,6 @@ from sklearn.impute import SimpleImputer
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import GaussianNB as SklearnGaussianNB
 
-# Konfigurasi Path
 CURRENT_DIR = Path(__file__).resolve().parent
 SRC_DIR = CURRENT_DIR if CURRENT_DIR.name == "src" else CURRENT_DIR.parent
 ROOT_DIR = SRC_DIR.parent
@@ -40,9 +28,6 @@ DATASET_FILE = SRC_DIR / "dataset" / "klasifikasi_phishing" / "train.csv"
 
 
 def load_phishing_data() -> tuple[pd.DataFrame, pd.Series]:
-    """
-    Memuat dataset phishing dan memvalidasi integritas data awal.
-    """
     if not DATASET_FILE.exists():
         raise FileNotFoundError(f"File dataset tidak ditemukan di: {DATASET_FILE}")
 
@@ -54,7 +39,6 @@ def load_phishing_data() -> tuple[pd.DataFrame, pd.Series]:
     if ID_COL in data.columns:
         drop_cols.append(ID_COL)
 
-    # Ekstraksi fitur numerik
     X = data.drop(columns=drop_cols).select_dtypes(include=[np.number])
     y = data[TARGET_COL]
 
@@ -74,9 +58,6 @@ def load_phishing_data() -> tuple[pd.DataFrame, pd.Series]:
 
 
 def split_train_test(X: pd.DataFrame, y: pd.Series):
-    """
-    Membagi dataset menjadi train dan test set dengan stratifikasi.
-    """
     X_train, X_test, y_train, y_test = train_test_split(
         X,
         y,
@@ -91,10 +72,6 @@ def split_train_test(X: pd.DataFrame, y: pd.Series):
 
 
 def preprocess_separate(X_train: pd.DataFrame, X_test: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
-    """
-    Melakukan imputasi missing values secara terpisah pada train dan test set
-    untuk menghindari data leakage (sesuai spesifikasi tugas besar).
-    """
     all_nan_cols = [col for col in X_train.columns if X_train[col].isna().all()]
     if all_nan_cols:
         raise ValueError(f"Terdapat kolom yang seluruhnya NaN di train set: {all_nan_cols}")
@@ -113,11 +90,9 @@ def run_pipeline():
     X_train, X_test, y_train, y_test = split_train_test(X, y)
     X_train_clean, X_test_clean = preprocess_separate(X_train, X_test)
 
-    # Inisialisasi Model
     nb_scratch = GaussianNaiveBayes()
     nb_sklearn = SklearnGaussianNB()
 
-    # Evaluasi Model Scratch
     res_scratch = evaluate_classifier(
         nb_scratch,
         X_train_clean,
@@ -128,7 +103,6 @@ def run_pipeline():
         pos_label=1,
     )
 
-    # Evaluasi Model Scikit-Learn
     res_sklearn = evaluate_classifier(
         nb_sklearn,
         X_train_clean,
@@ -139,18 +113,15 @@ def run_pipeline():
         pos_label=1,
     )
 
-    # Perbandingan Metrik
     df_compare = compare_models([res_scratch, res_sklearn])
     print("\n=== TABEL PERBANDINGAN MODEL ===")
     print(df_compare.to_string(index=False))
 
-    # Verifikasi Kesamaan Output
     pred_agreement = np.mean(res_scratch["y_pred"] == res_sklearn["y_pred"])
     proba_allclose = np.allclose(res_scratch["y_proba"], res_sklearn["y_proba"])
     print(f"\nPersentase Kesamaan Prediksi : {pred_agreement * 100:.2f}%")
     print(f"Probabilitas Posterior Identik : {proba_allclose}")
 
-    # Uji Save dan Load Model (Spesifikasi Poin 6)
     model_save_path = OUTPUT_DIR / "gaussian_naive_bayes_model.pkl"
     nb_scratch.save(model_save_path)
     loaded_nb = GaussianNaiveBayes.load(model_save_path)

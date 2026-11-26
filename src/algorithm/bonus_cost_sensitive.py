@@ -20,8 +20,8 @@ for folder in [CURRENT_DIR, SRC_DIR, SRC_DIR / "models"]:
 from naive_bayes import GaussianNaiveBayes
 
 DATASET_PATH = SRC_DIR / "dataset" / "klasifikasi_phishing" / "train.csv"
-COST_FN = 2.0  # Penalti jika situs phishing lolos terdeteksi aman
-COST_FP = 1.0  # Penalti jika situs aman salah terdeteksi phishing
+COST_FN = 2.0  
+COST_FP = 1.0 
 
 
 def evaluate_cost_sensitive():
@@ -44,7 +44,6 @@ def evaluate_cost_sensitive():
     pos_idx = list(model.classes).index(1)
     proba_phishing = model.predict_proba(X_val_clean)[:, pos_idx]
 
-    # Uji rentang threshold beserta threshold default (0.5) dan teoretis (1/3)
     thresholds = sorted(set(np.round(np.linspace(0.05, 0.95, 19), 4)).union({round(1.0 / 3.0, 4), 0.50}))
     rows = []
 
@@ -136,7 +135,6 @@ def evaluate_cost_sensitive():
     plt.tight_layout()
     plt.savefig(OUTPUT_DIR / "cost_sensitive_analysis.png", bbox_inches="tight", dpi=300)
     plt.close()
-
 
 if __name__ == "__main__":
     evaluate_cost_sensitive()
