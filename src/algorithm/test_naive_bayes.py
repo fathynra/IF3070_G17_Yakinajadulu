@@ -1,3 +1,4 @@
+
 import sys, time, numpy as np, pandas as pd
 from pathlib import Path
 from sklearn.impute import SimpleImputer
@@ -29,6 +30,7 @@ TEST_FILE = DATASET_DIR / "test.csv"
 SAMPLE_SUB_FILE = DATASET_DIR / "sample_submission.csv"
 
 
+# membaca dataset dan memisahkan fitur dengan target
 def load_phishing_data() -> tuple[pd.DataFrame, pd.Series]:
     if not TRAIN_FILE.exists():
         raise FileNotFoundError(f"File train dataset tidak ditemukan di: {TRAIN_FILE}")
@@ -56,11 +58,11 @@ def load_phishing_data() -> tuple[pd.DataFrame, pd.Series]:
     return X, y
 
 
+# memisahkan fitur numerik dan kategorikal, lalu menangani data kosong
 def preprocess_features(X_train: pd.DataFrame, X_eval: pd.DataFrame, verbose: bool = True):
     num_cols = X_train.select_dtypes(include=[np.number]).columns.tolist()
     cat_cols = X_train.select_dtypes(exclude=[np.number]).columns.tolist()
 
-    # Imputasi fitur numerik (fit hanya di train, transform di eval/test)
     if num_cols:
         num_imputer = SimpleImputer(strategy="median")
         X_train_num = np.asarray(num_imputer.fit_transform(X_train[num_cols]), dtype=np.float64)
@@ -69,7 +71,6 @@ def preprocess_features(X_train: pd.DataFrame, X_eval: pd.DataFrame, verbose: bo
         X_train_num = np.empty((len(X_train), 0), dtype=np.float64)
         X_eval_num = np.empty((len(X_eval), 0), dtype=np.float64)
 
-    # Imputasi fitur kategorikal (fit hanya di train, transform di eval/test)
     if cat_cols:
         cat_imputer = SimpleImputer(strategy="most_frequent")
         X_train_cat = cat_imputer.fit_transform(X_train[cat_cols])
@@ -92,6 +93,7 @@ def preprocess_features(X_train: pd.DataFrame, X_eval: pd.DataFrame, verbose: bo
     return (X_train_num, X_train_cat, X_train_sk), (X_eval_num, X_eval_cat, X_eval_sk)
 
 
+# menghitung hasil evaluasi model
 def evaluate_metrics(name: str, y_true, y_pred, y_proba, train_time: float) -> dict:
     return {
         "Model": name,
@@ -104,38 +106,37 @@ def evaluate_metrics(name: str, y_true, y_pred, y_proba, train_time: float) -> d
     }
 
 
+# membuat file submission untuk Kaggle
 def generate_kaggle_submission(X_full: pd.DataFrame, y_full: pd.Series):
     if not TEST_FILE.exists():
         raise FileNotFoundError(f"File test Kaggle tidak ditemukan di: {TEST_FILE}")
 
     test_df = pd.read_csv(TEST_FILE)
 
-    # Ambil ID dari test.csv (atau gunakan index jika kolom id tidak ada)
+    # mengambil ID dan fitur dari data test
     if ID_COL in test_df.columns:
         test_ids = test_df[ID_COL]
     else:
         test_ids = np.arange(len(test_df))
 
-    # Pastikan urutan kolom fitur test.csv sama persis dengan X_full
     X_kaggle_test = test_df[X_full.columns]
 
-    # Preprocessing terpisah: fit di full train, transform di Kaggle test
+    # preprocessing data test menggunakan data train
     (X_full_num, X_full_cat, _), (X_ktest_num, X_ktest_cat, _) = preprocess_features(
         X_full, X_kaggle_test, verbose=False
     )
 
-    # Latih model from scratch terbaik (Bonus #5: Weighted Naive Bayes) pada seluruh data train
+    # melatih model weighted Naive Bayes dengan seluruh data train
     nb_final = NaiveBayes(alpha=1.0, weighted=True).fit(X_full_num, X_full_cat, y_full)
 
-    # Simpan & muat ulang model (Wajib #6 & #7: Reproducibility)
+    # menyimpan dan memuat model
     model_save_path = OUTPUT_DIR / "naive_bayes_kaggle_final.pkl"
     save_model(nb_final, model_save_path)
     loaded_nb = load_model(model_save_path)
 
-    # Prediksi data test Kaggle
+    # memprediksi data test Kaggle
     preds = loaded_nb.predict(X_ktest_num, X_ktest_cat)
 
-    # Sesuaikan nama kolom & tipe data dengan sample_submission.csv jika tersedia
     if SAMPLE_SUB_FILE.exists():
         sample_sub = pd.read_csv(SAMPLE_SUB_FILE)
         id_col_name, target_col_name = sample_sub.columns[0], sample_sub.columns[1]
@@ -160,6 +161,7 @@ def generate_kaggle_submission(X_full: pd.DataFrame, y_full: pd.Series):
     print(f"\nPreview 5 Baris Pertama:\n{submission.head()}")
 
 
+# menjalankan training, evaluasi, dan pembuatan submission
 def run_pipeline():
     X, y = load_phishing_data()
     X_train, X_val, y_train, y_val = train_test_split(
@@ -169,21 +171,21 @@ def run_pipeline():
 
     (X_train_num, X_train_cat, X_train_sk), (X_val_num, X_val_cat, X_val_sk) = preprocess_features(X_train, X_val)
 
-    # 1. Wajib #3: Naive Bayes Standar (From Scratch)
+    # naive bayes standar
     t0 = time.time()
     nb_base = NaiveBayes(alpha=1.0, weighted=False).fit(X_train_num, X_train_cat, y_train)
     t_base = time.time() - t0
     pred_base = nb_base.predict(X_val_num, X_val_cat)
     proba_base = nb_base.predict_proba(X_val_num, X_val_cat)[:, 1]
 
-    # 2. Bonus #5: Feature-Weighted Naive Bayes (Mutual Information)
+    # naive bayes dengan bobot fitur (bonus #5)
     t0 = time.time()
     nb_opt = NaiveBayes(alpha=1.0, weighted=True).fit(X_train_num, X_train_cat, y_train)
     t_opt = time.time() - t0
     pred_opt = nb_opt.predict(X_val_num, X_val_cat)
     proba_opt = nb_opt.predict_proba(X_val_num, X_val_cat)[:, 1]
 
-    # 3. Wajib #4: Pembanding Scikit-Learn
+    # naive bayes dari scikit-learn
     t0 = time.time()
     nb_sk = NaiveBayesScikitLearn().fit(X_train_sk, y_train)
     t_sk = time.time() - t0
@@ -198,7 +200,7 @@ def run_pipeline():
     print("=== TABEL PERBANDINGAN MODEL ===")
     print(df_compare.to_string(index=False))
 
-    # 4. Wajib #6 & #7: Latih ulang di full train, save/load model, dan buat CSV Kaggle
+    # training ulang dengan seluruh data dan membuat submission Kaggle
     generate_kaggle_submission(X, y)
 
 

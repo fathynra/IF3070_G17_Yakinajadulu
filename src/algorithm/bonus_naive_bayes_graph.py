@@ -1,3 +1,4 @@
+
 from pathlib import Path
 import textwrap
 import matplotlib.patches as mpatches
@@ -12,8 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "dataset" / "klasifikasi_phishing" / "train.csv"
 OUT_PATH = ROOT.parent / "output" / "naive_bayes_graph.png"
 
+
 def plot_bayesian_network():
-    # 1. Muat data & latih Gaussian Naive Bayes
+    # load data dan training model
     df = pd.read_csv(DATA_PATH)
     feat_df = df.drop(columns=["id", "target"], errors="ignore").select_dtypes(include=[np.number])
     feat_names = list(feat_df.columns)
@@ -24,21 +26,22 @@ def plot_bayesian_network():
 
     model = GaussianNaiveBayes(var_smoothing=1e-9).fit(X, y_tr)
 
-    # 2. Ambil 12 fitur paling diskriminatif (Fisher Score)
+    # ambil 12 fitur dengan Fisher Score tertinggi
     fisher = np.abs(model.feature_mean[1] - model.feature_mean[0]) / (np.sqrt(model.feature_variance[1] + model.feature_variance[0]) + 1e-9)
     top_idx = np.argsort(fisher)[::-1][:12]
     top_names = [feat_names[i] for i in top_idx]
 
-    # Probabilitas bersyarat P(fitur | Phishing) & korelasi antarfitur
+    # peluang fitur terhadap phishing dan korelasi antarfitur
     p_val = [float(np.mean(X[y_tr == 1, i] == 1.0 if set(np.unique(X[:, i])).issubset({0, 1}) else X[y_tr == 1, i] > np.median(X[:, i]))) for i in top_idx]
     corr = np.corrcoef(X[:, top_idx], rowvar=False)
 
-    # 3. Kategori & tata letak spasial simpul
+    # mengelompokkan fitur
     def get_cat(n):
         if any(k in n for k in ("url", "hostname", "kata", "path", "panjang")): return "URL"
         if any(k in n for k in ("domain", "lalu_lintas", "registrasi", "usia")): return "Domain"
         return "Konten"
 
+    # posisi tiap fitur di grafik
     pos = {}
     coords = {
         "URL": [(-4.2, 3.2), (-2.0, 3.8), (-4.5, 1.0), (-2.2, 1.4)],
@@ -52,16 +55,16 @@ def plot_bayesian_network():
 
     colors = {"URL": "#90EE90", "Konten": "#FFA500", "Domain": "#D3D3D3", "Target": "#F5F5DC"}
 
-    # 4. Rendering Kanvas Visualisasi
+    # membuat grafik
     fig, ax = plt.subplots(figsize=(14, 10), dpi=300)
     ax.set_xlim(-5.8, 5.8); ax.set_ylim(-4.8, 4.8); ax.axis("off")
 
-    # Garis tipis: Fitur -> Target
+    # hubungan fitur dengan target
     for n in top_names:
         ax.annotate("", xy=pos["Target"], xytext=pos[n],
                     arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.0, alpha=0.65, shrinkA=32, shrinkB=38, mutation_scale=13), zorder=1)
 
-    # Garis lengkung: Dependensi antarfitur (|r| >= 0.25)
+    # hubungan antarfitur dengan korelasi minimal 0.25
     for a in range(12):
         for b in range(a + 1, 12):
             r = corr[a, b]
@@ -70,7 +73,7 @@ def plot_bayesian_network():
                             arrowprops=dict(arrowstyle="-|>", color="#1A365D" if r > 0 else "#C53030",
                                             lw=1.8, alpha=0.9, shrinkA=32, shrinkB=32, connectionstyle="arc3,rad=0.12", mutation_scale=15), zorder=2)
 
-    # Simpul Fitur
+    # menampilkan fitur dan peluangnya
     for n, p in zip(top_names, p_val):
         x, y = pos[n]
         lbl = "\n".join(textwrap.wrap(n.replace("_", " ").title(), width=15))
@@ -78,13 +81,13 @@ def plot_bayesian_network():
         ax.text(x, y + 0.14, lbl, ha="center", va="center", fontsize=8, fontweight="bold", color="#111", zorder=4)
         ax.text(x, y - 0.58, f"P = {p:.2f}", ha="center", va="center", fontsize=8.5, color="#222", zorder=4)
 
-    # Simpul Target
+    # menampilkan target phishing
     tx, ty = pos["Target"]
     ax.scatter(tx, ty, s=5800, color=colors["Target"], edgecolors="#8B0000", lw=2.2, zorder=3)
     ax.text(tx, ty + 0.15, "Target\n(Phishing)", ha="center", va="center", fontsize=9.5, fontweight="bold", color="#8B0000", zorder=4)
     ax.text(tx, ty - 0.62, f"P = {np.mean(y_tr == 1):.2f}", ha="center", va="center", fontsize=8.8, fontweight="bold", color="#333", zorder=4)
 
-    # Judul & Legenda
+    # judul dan legenda
     ax.set_title("Bayesian Network untuk Klasifikasi Situs Phishing\n(Hubungan Antarfitur |r| ≥ 0.25 dan Variabel Kelas Target)",
                  fontsize=13, fontweight="bold", pad=12)
     handles = [
@@ -103,6 +106,7 @@ def plot_bayesian_network():
     plt.savefig(OUT_PATH, bbox_inches="tight", dpi=300)
     plt.close()
     print(f"Graf Bayesian Network berhasil disimpan ke: {OUT_PATH}")
+
 
 if __name__ == "__main__":
     plot_bayesian_network()
