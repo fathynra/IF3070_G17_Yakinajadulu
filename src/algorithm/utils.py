@@ -91,7 +91,7 @@ def data_cleaning_phishing(filepath):
     return df
 
 
-def data_cleaning_bola(filepath):
+def data_cleaning_bola(filepath, *, write=True):
     df = pd.read_csv(
         filepath,
         dtype={"id": "string"},
@@ -145,11 +145,12 @@ def data_cleaning_bola(filepath):
         raise ValueError("Terdapat 'id' duplikat.")
 
     df = df.reset_index(drop=True)
-    _write_cleaned_csv(df, filepath)
+    if write:
+        _write_cleaned_csv(df, filepath)
     return df
 
 
-def _transform_numeric(train, evaluation, scale, clip_columns):
+def _fit_numeric(train, clip_columns):
     columns = train.columns.drop(["id", "target"], errors="ignore")
     numeric = train[columns]
     medians = numeric.median().fillna(0)
@@ -164,12 +165,19 @@ def _transform_numeric(train, evaluation, scale, clip_columns):
     means = filled.mean()
     scales = filled.std(ddof=0).replace(0, 1)
 
-    transformed = []
-    for frame in (train, *evaluation):
-        values = frame[columns].fillna(medians).astype(float)
-        values[iqr.index] = values[iqr.index].clip(lower, upper, axis=1)
-        transformed.append((values - means) / scales if scale else values)
-    return tuple(transformed)
+    return medians, lower, upper, means, scales
+
+
+def _apply_numeric(frame, state, scale):
+    medians, lower, upper, means, scales = state
+    values = frame.loc[:, medians.index].fillna(medians).astype(float)
+    values[lower.index] = values[lower.index].clip(lower, upper, axis=1)
+    return (values - means) / scales if scale else values
+
+
+def _transform_numeric(train, evaluation, scale, clip_columns):
+    state = _fit_numeric(train, clip_columns)
+    return tuple(_apply_numeric(frame, state, scale) for frame in (train, *evaluation))
 
 
 def data_transformation_phishing(train, *evaluation, scale=True):
@@ -185,41 +193,49 @@ def data_transformation_phishing(train, *evaluation, scale=True):
     return _transform_numeric(numeric_train, numeric_evaluation, scale, clip_columns)
 
 
-def data_transformation_bola(train, *evaluation, scale=True):
-    """Transform numeric features and one-hot encode player categories."""
-    categories = ["posisi_utama", "kaki_dominan", "tipe_badan"]
-    frames = (train, *evaluation)
-    numeric_frames = []
-    for frame in frames:
-        features = frame.drop(columns=categories)
-        if {"tinggi_cm", "berat_kg"}.issubset(features.columns):
-            height_metres = features["tinggi_cm"].where(features["tinggi_cm"].gt(0)) / 100
-            features["indeks_massa_tubuh"] = features["berat_kg"] / height_metres.pow(2)
-        monetary = features.columns.intersection(["nilai_pasar", "gaji", "klausul_pelepasan"])
-        features[monetary] = np.log1p(features[monetary])
-        numeric_frames.append(features)
-    numeric_train, *numeric_evaluation = numeric_frames
-    clip_columns = ["tinggi_cm", "berat_kg", "indeks_massa_tubuh"]
-    numeric = _transform_numeric(numeric_train, numeric_evaluation, scale, clip_columns)
+BOLA_CATEGORIES = ["posisi_utama", "kaki_dominan", "tipe_badan"]
 
-    modes = train[categories].astype("string").mode()
+
+def _bola_numeric_features(frame):
+    features = frame.drop(columns=BOLA_CATEGORIES)
+    if {"tinggi_cm", "berat_kg"}.issubset(features.columns):
+        height_metres = features["tinggi_cm"].where(features["tinggi_cm"].gt(0)) / 100
+        features["indeks_massa_tubuh"] = features["berat_kg"] / height_metres.pow(2)
+    monetary = features.columns.intersection(["nilai_pasar", "gaji", "klausul_pelepasan"])
+    features[monetary] = np.log1p(features[monetary])
+    return features
+
+
+def _encode_bola(frame, fill_values):
+    values = frame[BOLA_CATEGORIES].astype("string").fillna(fill_values)
+    values = ("nilai:" + values).fillna("kosong")
+    return pd.get_dummies(values, dtype=float)
+
+
+def fit_bola_transformation(train):
+    """Learn numeric statistics, category modes, and feature order from training rows."""
+    clip_columns = ["tinggi_cm", "berat_kg", "indeks_massa_tubuh"]
+    numeric = _fit_numeric(_bola_numeric_features(train), clip_columns)
+    modes = train[BOLA_CATEGORIES].astype("string").mode()
     fill_values = (
         modes.iloc[0].dropna() if not modes.empty else pd.Series(dtype="string")
     )
+    return numeric, fill_values, _encode_bola(train, fill_values).columns
 
-    def encode(frame):
-        values = frame[categories].astype("string").fillna(fill_values)
-        values = ("nilai:" + values).fillna("kosong")
-        return pd.get_dummies(values, dtype=float)
 
-    encoded_train = encode(train)
-    encoded = [
-        encode(frame).reindex(columns=encoded_train.columns, fill_value=0)
-        for frame in evaluation
-    ]
+def transform_bola_features(frame, state, *, scale=True):
+    """Transform a cleaned frame with training statistics and one-hot columns."""
+    numeric, fill_values, category_columns = state
+    numbers = _apply_numeric(_bola_numeric_features(frame), numeric, scale)
+    indicators = _encode_bola(frame, fill_values).reindex(columns=category_columns, fill_value=0)
+    return pd.concat([numbers, indicators], axis=1)
+
+
+def data_transformation_bola(train, *evaluation, scale=True):
+    """Transform numeric features and one-hot encode player categories."""
+    state = fit_bola_transformation(train)
     return tuple(
-        pd.concat([numbers, indicators], axis=1)
-        for numbers, indicators in zip(numeric, [encoded_train, *encoded])
+        transform_bola_features(frame, state, scale=scale) for frame in (train, *evaluation)
     )
 
 

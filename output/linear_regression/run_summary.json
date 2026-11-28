@@ -1,0 +1,65 @@
+{
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1"
+  },
+  "seed": 42,
+  "training_rows": 10306,
+  "validation_rows": 2577,
+  "full_training_rows": 12883,
+  "validation_features": 70,
+  "final_features": 70,
+  "selection_metric": "mae",
+  "selected": {
+    "model": "From scratch L1",
+    "alpha_objective": 0.001,
+    "mae": 1.0473283600179446,
+    "rmse": 1.3880848879054446,
+    "r2": 0.9605162212333678,
+    "fit_seconds": 0.8824050000112038,
+    "n_iter": 59992,
+    "converged": true,
+    "learning_rate": 0.0473783826276231
+  },
+  "nonzero_weights": 64,
+  "validation_target_mean_baseline": {
+    "mae": 5.495895222038,
+    "rmse": 6.9894770136767725,
+    "r2": -0.0010966765184492466
+  },
+  "residual_mean": -0.00928902763204995,
+  "residual_quantiles_05_50_95": [
+    -2.2189985271682815,
+    -0.0348601300394904,
+    2.1456498280698786
+  ],
+  "mae_by_actual_rating": {
+    "<55": {
+      "rows": 151,
+      "mae": 1.2979053411354429,
+      "mean_residual": -0.7851233986172242
+    },
+    "55–74": {
+      "rows": 2143,
+      "mae": 1.0102181511177604,
+      "mean_residual": 0.06911094718885147
+    },
+    "75+": {
+      "rows": 283,
+      "mae": 1.1946430367824428,
+      "mean_residual": -0.189006893435691
+    }
+  },
+  "final_model": {
+    "n_iter": 120586,
+    "converged": true,
+    "learning_rate": 0.047291150015568835
+  },
+  "submission_rows": 5522,
+  "test_order_matches_sample": true,
+  "prediction_min": 45.36038377213981,
+  "prediction_max": 90.59995585241764
+}
