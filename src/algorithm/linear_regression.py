@@ -26,7 +26,7 @@ class LinearRegression:
         if X.ndim == 1:
             X = X.reshape(-1, 1)
 
-        #standardisasi fitur numerik
+#standardisasi fitur numerik
         self.mean = np.mean(X, axis=0)
         self.std = np.std(X, axis=0)
         self.std[self.std == 0] = 1
@@ -34,22 +34,22 @@ class LinearRegression:
 
         n_samples, n_features = X.shape
 
-        #inisialisasi bobot dan intercept
+#inisialisasi bobot dan intercept
         self.weights = np.zeros(n_features)
         self.intercept = 0
 
-        #tentukan jumlah data dalam setiap batch
+#tentukan jumlah data dalam setiap batch
         batch_size = self.batch_size
         if batch_size is None:
             batch_size = n_samples
 
         batch_size = min(batch_size, n_samples)
 
-        #gradient descent untuk mencari bobot terbaik
+#gradient descent untuk mencari bobot terbaik
         rng = np.random.default_rng(42)
 
         for _ in range(self.n_iterations):
-            #acak urutan data untuk mini-batch
+ #acak urutan data untuk mini-batch
             indices = rng.permutation(n_samples)
 
             for start in range(0, n_samples, batch_size):
@@ -58,40 +58,40 @@ class LinearRegression:
                 X_batch = X[batch_indices]
                 y_batch = y[batch_indices]
 
-                #hitung prediksi dan error
+#hitung prediksi dan error
                 predictions = X_batch @ self.weights + self.intercept
                 errors = predictions - y_batch
 
-                #hitung gradient bobot dan intercept
+#hitung gradient bobot dan intercept
                 dw = 2 * (X_batch.T @ errors) / len(y_batch)
                 db = 2 * np.sum(errors) / len(y_batch)
 
-                #tambahkan regularisasi pada bobot
+#tambahkan regularisasi pada bobot
                 if self.regularization == "l1":
                     dw += self.alpha * np.sign(self.weights)
                 elif self.regularization == "l2":
                     dw += 2 * self.alpha * self.weights
 
-                #update bobot dan intercept
-                #intercept tidak ikut regularisasi
+#update bobot dan intercept
+#intercept tidak ikut regularisasi
                 self.weights -= self.learning_rate * dw
                 self.intercept -= self.learning_rate * db
 
         return self
 
-    #prediksi nilai dari data baru
+#prediksi nilai dari data baru
     def predict(self, X):
         X = np.asarray(X, dtype=float)
 
         if X.ndim == 1:
             X = X.reshape(1, -1)
 
-        #standardisasi menggunakan data training
+#standardisasi menggunakan data training
         X = (X - self.mean) / self.std
 
         return X @ self.weights + self.intercept
 
-    #hitung R-squared
+#hitung R-squared
     def score(self, X, y):
         y = np.asarray(y, dtype=float).reshape(-1)
         predictions = self.predict(X)
@@ -114,9 +114,7 @@ class LinearRegression:
 
 #linear regression dengan scikit-learn
 from sklearn.linear_model import (
-    LinearRegression as SklearnLinearRegression,
-    Ridge,
-    Lasso
+    LinearRegression as SklearnLinearRegression, Ridge, Lasso
 )
 
 
