@@ -173,7 +173,6 @@ def _transform_numeric(train, evaluation, scale, clip_columns):
 
 
 def data_transformation_phishing(train, *evaluation, scale=True):
-    """Engineer URL features, impute, clip outliers, and optionally scale."""
     frames = []
     for frame in (train, *evaluation):
         if {"panjang_hostname", "panjang_url"}.issubset(frame.columns):
@@ -186,7 +185,6 @@ def data_transformation_phishing(train, *evaluation, scale=True):
 
 
 def data_transformation_bola(train, *evaluation, scale=True):
-    """Transform numeric features and one-hot encode player categories."""
     categories = ["posisi_utama", "kaki_dominan", "tipe_badan"]
     frames = (train, *evaluation)
     numeric_frames = []
@@ -230,7 +228,7 @@ def _select_features(X_train, y_train, evaluation, top_k):
         raise ValueError("top_k harus berupa bilangan bulat positif.")
     columns = X_train.columns[X_train.nunique().gt(1)]
     if columns.empty:
-        raise ValueError("Data latih tidak memiliki fitur yang bervariasi.")
+        raise ValueError("Data tidak memiliki fitur yang bervariasi.")
     if top_k is not None:
         scores = X_train[columns].corrwith(y_train).abs().fillna(0)
         columns = scores.sort_values(ascending=False, kind="stable").index[:top_k]
@@ -238,12 +236,10 @@ def _select_features(X_train, y_train, evaluation, top_k):
 
 
 def feature_selection_phishing(X_train, y_train, *evaluation, top_k=None):
-    """Remove constants and optionally rank features by point-biserial correlation."""
     return _select_features(X_train, y_train, evaluation, top_k)
 
 
 def feature_selection_bola(X_train, y_train, *evaluation, top_k=None):
-    """Remove constants and optionally rank features by Pearson correlation."""
     return _select_features(X_train, y_train, evaluation, top_k)
 
 
@@ -273,17 +269,14 @@ def _reduce_dimensions(X_train, evaluation, variance):
 
 
 def dimensionality_reduction_phishing(X_train, *evaluation, variance=0.95):
-    """Fit PCA on phishing training features and project each split."""
     return _reduce_dimensions(X_train, evaluation, variance)
 
 
 def dimensionality_reduction_bola(X_train, *evaluation, variance=0.95):
-    """Fit PCA on player training features and project each split."""
     return _reduce_dimensions(X_train, evaluation, variance)
 
 
 def balance_training_phishing(X_train, y_train, *, seed=42):
-    """Randomly oversample the minority class in the training split."""
     if not X_train.index.equals(y_train.index) or y_train.empty or y_train.isna().any():
         raise ValueError("X_train dan y_train harus sejajar dan target harus terisi.")
     groups = y_train.groupby(y_train).indices.values()
@@ -324,7 +317,6 @@ def _save_player_correlation_heatmap(train, output):
 def prepare_data(
     train, *evaluation, dataset, top_k=20, variance=0.95, seed=42, heatmap_path=None
 ):
-    """Prepare cleaned splits together and return each stage and final train labels."""
     stages = {
         "phishing": (
             data_transformation_phishing,
