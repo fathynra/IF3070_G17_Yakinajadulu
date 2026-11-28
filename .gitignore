@@ -9,3 +9,6 @@ __pycache__/
 .mpl_cache/
 .ipynb_checkpoints/
 */.ipynb_checkpoints/*
+
+# environment proyek
+.venv/
