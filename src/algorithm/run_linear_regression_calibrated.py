@@ -108,18 +108,18 @@ def _calibrate(evaluation, positions, prediction):
     return np.where(np.isfinite(potential), bounded, prediction)
 
 
-def _predict(training, evaluation):
+def _predict_uncalibrated(training, evaluation, *, impute_skills=v3._impute_skills, build_features=v3._features):
     state = fit_bola_transformation(training)
-    prepared_train, prepared_eval = v3._impute_skills(training, evaluation, state)
+    prepared_train, prepared_eval = impute_skills(training, evaluation, state)
     train_base = transform_bola_features(prepared_train, state)
     eval_base = transform_bola_features(prepared_eval, state)
     train_positions = v3._positions(prepared_train)
     eval_positions = v3._positions(prepared_eval)
-    features = v3._features(training, train_base, v3._position_weights(train_positions))
+    features = build_features(training, train_base, v3._position_weights(train_positions))
     weights, intercept = _fit_robust_ridge(features, training["target"])
 
     def estimate(original, base, positions):
-        matrix = v3._features(original, base, positions)
+        matrix = build_features(original, base, positions)
         matrix = matrix.reindex(columns=features.columns, fill_value=0.0)
         return matrix.to_numpy(dtype=float) @ weights + intercept
 
@@ -130,7 +130,12 @@ def _predict(training, evaluation):
             training, evaluation.loc[missing], train_base, eval_base.loc[missing],
             eval_positions.loc[missing], estimate,
         )
-    return _calibrate(evaluation, eval_positions, prediction)
+    return prediction, eval_positions
+
+
+def _predict(training, evaluation):
+    prediction, positions = _predict_uncalibrated(training, evaluation)
+    return _calibrate(evaluation, positions, prediction)
 
 
 def _evaluate(labeled):
@@ -145,17 +150,16 @@ def _evaluate(labeled):
     print(pd.DataFrame.from_dict(results, orient="index").round(6).to_string())
 
 
-def run(output_path=OUTPUT_PATH, *, evaluate=False):
+def _submission_inputs():
     training = data_cleaning_bola(DATA_DIR / "train.csv", write=False)
     test = data_cleaning_bola(DATA_DIR / "test.csv", write=False)
     sample = pd.read_csv(DATA_DIR / "sample_submission.csv", dtype={"id": "string"})
     if set(training["id"]) & set(test["id"]):
         raise ValueError("ID train dan test Kaggle beririsan.")
-    with threadpool_limits(limits=1, user_api="blas"):
-        if evaluate:
-            _evaluate(training)
-        prediction = _predict(training, test)
+    return training, test, sample
 
+
+def _save_submission(output_path, prediction, test, sample):
     submission = pd.DataFrame({"id": test["id"], "target": prediction})
     submission = submission.set_index("id").reindex(sample["id"]).reset_index()
     _validate_submission(submission, sample, test["id"])
@@ -166,6 +170,15 @@ def run(output_path=OUTPUT_PATH, *, evaluate=False):
     _validate_submission(saved, sample, test["id"])
     np.testing.assert_allclose(saved["target"], submission["target"], rtol=1e-15, atol=0)
     print(f"CSV terverifikasi di {output_path} ({len(saved):,} baris).")
+
+
+def run(output_path=OUTPUT_PATH, *, evaluate=False):
+    training, test, sample = _submission_inputs()
+    with threadpool_limits(limits=1, user_api="blas"):
+        if evaluate:
+            _evaluate(training)
+        prediction = _predict(training, test)
+    _save_submission(output_path, prediction, test, sample)
 
 
 if __name__ == "__main__":
