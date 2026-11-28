@@ -299,7 +299,31 @@ def balance_training_phishing(X_train, y_train, *, seed=42):
     )
 
 
-def prepare_data(train, *evaluation, dataset, top_k=20, variance=0.95, seed=42):
+def _save_player_correlation_heatmap(train, output):
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
+
+    numeric = train.drop(columns="id", errors="ignore").select_dtypes(include="number")
+    correlation = numeric.corr(method="pearson")
+    values = correlation.to_numpy()
+    mask = np.triu(np.ones(values.shape, dtype=bool), k=1)
+    matrix = np.ma.array(values, mask=mask | ~np.isfinite(values))
+
+    figure = Figure(figsize=(16, 14), layout="constrained")
+    FigureCanvasAgg(figure)
+    axis = figure.subplots()
+    heatmap = axis.imshow(matrix, cmap="RdBu_r", vmin=-1, vmax=1)
+    ticks = range(len(correlation.columns))
+    axis.set_xticks(ticks, correlation.columns, rotation=90, fontsize=8)
+    axis.set_yticks(ticks, correlation.index, fontsize=8)
+    axis.set_title("Korelasi Pearson pada data latih pemain bola")
+    figure.colorbar(heatmap, ax=axis, shrink=0.75, label="Korelasi Pearson")
+    figure.savefig(output, dpi=160)
+
+
+def prepare_data(
+    train, *evaluation, dataset, top_k=20, variance=0.95, seed=42, heatmap_path=None
+):
     """Prepare cleaned splits together and return each stage and final train labels."""
     stages = {
         "phishing": (
@@ -323,6 +347,8 @@ def prepare_data(train, *evaluation, dataset, top_k=20, variance=0.95, seed=42):
     X_train = reduced[0]
     if dataset == "phishing":
         X_train, y_train = balance_training_phishing(X_train, y_train, seed=seed)
+    if dataset == "bola" and heatmap_path is not None:
+        _save_player_correlation_heatmap(train, heatmap_path)
     return {
         "transformation": transformed,
         "selection": selected,

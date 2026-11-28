@@ -153,7 +153,10 @@ def main():
     if train.empty or validation.empty:
         parser.error("Jumlah baris berlabel terlalu sedikit untuk pembagian train dan validasi.")
 
-    prepared = prepare_data(train, validation, dataset=args.dataset)
+    heatmap = None
+    if args.dataset == "bola":
+        heatmap = args.csv.with_name(f"{args.csv.stem}_correlation_heatmap.png")
+    prepared = prepare_data(train, validation, dataset=args.dataset, heatmap_path=heatmap)
 
     output = args.csv.with_name(f"{args.csv.stem}_clean.csv")
     print(f"\nDataset          {args.dataset}")
@@ -171,6 +174,8 @@ def main():
         before = train["target"].value_counts().sort_index().to_dict()
         after = prepared["y_train"].value_counts().sort_index().to_dict()
         print(f"Kelas train      {before} -> {after} setelah oversampling")
+    if heatmap is not None:
+        print(f"Heatmap          {heatmap}")
 
 
 if __name__ == "__main__":
