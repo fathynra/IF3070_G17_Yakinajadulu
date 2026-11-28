@@ -23,14 +23,14 @@ class KNN:
         return self
 
 #cari nilai k/jumlah tetangga terdekat
-    def _get_neighbors(self, x):
-        distances = self._calculate_distances(x)
+    def get_neighbors(self, x):
+        distances = self.calculate_distances(x)
         k = min(self.n_neighbors, len(self.X_train))
         indices = np.argsort(distances)[:k]
         return indices, distances[indices]
 
 #hitung jarak data baru dengan data lama
-    def _calculate_distances(self, x):
+    def calculate_distances(self, x):
         diff = self.X_train - x
 
         if self.metric == "manhattan":
@@ -50,7 +50,7 @@ class KNN:
         probabilities = []
 
         for x in X:
-            indices, distances = self._get_neighbors(x)
+            indices, distances = self.get_neighbors(x)
             labels = self.y_train[indices]
 
 #voting nanti masuk kategori mana
