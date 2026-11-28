@@ -1,20 +1,11 @@
-# Python Cache
+#cache Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
 
-# Cache Matplotlib & Jupyter
+#cache Matplotlib & Jupyter
 .mpl_cache/
 .ipynb_checkpoints/
 */.ipynb_checkpoints/*
-
-# Virtual Environment
-venv/
-env/
-.env
-
-# OS Files
-.DS_Store
-Thumbs.db
