@@ -1,9 +1,14 @@
-import sys, time, numpy as np, pandas as pd
+from functools import partial
+import sys
+import time
 from pathlib import Path
+import numpy as np
+import pandas as pd
+from sklearn.feature_selection import SelectPercentile, VarianceThreshold, mutual_info_classif
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, roc_auc_score
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import OrdinalEncoder
+from sklearn.preprocessing import OrdinalEncoder, PowerTransformer
 
 CURRENT_DIR = Path(__file__).resolve().parent
 SRC_DIR = CURRENT_DIR if CURRENT_DIR.name == "src" else CURRENT_DIR.parent
@@ -22,6 +27,9 @@ RANDOM_SEED = 42
 TEST_RATIO = 0.20
 TARGET_COL = "target"
 ID_COL = "id"
+MI_PERCENTILE = 80
+C_FP = 1
+C_FN = 2
 
 DATASET_DIR = SRC_DIR / "dataset" / "klasifikasi_phishing"
 TRAIN_FILE = DATASET_DIR / "train.csv"
@@ -29,7 +37,7 @@ TEST_FILE = DATASET_DIR / "test.csv"
 SAMPLE_SUB_FILE = DATASET_DIR / "sample_submission.csv"
 
 
-def load_phishing_data() -> tuple[pd.DataFrame, pd.Series]:
+def load_phishing_data():
     if not TRAIN_FILE.exists():
         raise FileNotFoundError(f"File train dataset tidak ditemukan di: {TRAIN_FILE}")
 
@@ -51,33 +59,78 @@ def load_phishing_data() -> tuple[pd.DataFrame, pd.Series]:
     print("=== INFORMASI DATASET PHISHING ===")
     print(f"Lokasi File       : {TRAIN_FILE}")
     print(f"Total Sampel      : {len(data)} baris")
-    print(f"Jumlah Fitur      : {X.shape[1]} kolom")
+    print(f"Jumlah Fitur Awal : {X.shape[1]} kolom")
     print(f"Distribusi Target :\n{y.value_counts().sort_index()}\n")
     return X, y
 
 
-def preprocess_features(X_train: pd.DataFrame, X_eval: pd.DataFrame, verbose: bool = True):
+def preprocess_features(X_train, y_train, X_eval, percentile=MI_PERCENTILE, verbose=True):
     num_cols = X_train.select_dtypes(include=[np.number]).columns.tolist()
     cat_cols = X_train.select_dtypes(exclude=[np.number]).columns.tolist()
 
-    # Imputasi fitur numerik (fit hanya di train, transform di eval/test)
+    n_num_awal = len(num_cols)
+    n_num_var = 0
+    n_num_skew = 0
+
     if num_cols:
+        # 1. Imputasi missing values numerik pakai median train
         num_imputer = SimpleImputer(strategy="median")
         X_train_num = np.asarray(num_imputer.fit_transform(X_train[num_cols]), dtype=np.float64)
         X_eval_num = np.asarray(num_imputer.transform(X_eval[num_cols]), dtype=np.float64)
+
+        # 2. Hapus fitur numerik yang variansnya nol (konstan di train)
+        var_selector = VarianceThreshold(threshold=0.0)
+        X_train_num = var_selector.fit_transform(X_train_num)
+        X_eval_num = var_selector.transform(X_eval_num)
+        n_num_var = X_train_num.shape[1]
+
+        # 3. Transformasi Yeo-Johnson pada fitur numerik yang skewed agar mendekati Gaussian
+        skew_vals = pd.DataFrame(X_train_num).skew().abs().to_numpy()
+        skew_mask = skew_vals > 0.75
+        n_num_skew = int(np.sum(skew_mask))
+        if np.any(skew_mask):
+            pt = PowerTransformer(method="yeo-johnson", standardize=True)
+            X_train_num[:, skew_mask] = pt.fit_transform(X_train_num[:, skew_mask])
+            X_eval_num[:, skew_mask] = pt.transform(X_eval_num[:, skew_mask])
+
+        # 4. Seleksi fitur numerik terbaik berdasarkan Mutual Information terhadap y_train
+        mi_num = SelectPercentile(
+            score_func=partial(mutual_info_classif, random_state=RANDOM_SEED),
+            percentile=percentile,
+        )
+        X_train_num = mi_num.fit_transform(X_train_num, y_train)
+        X_eval_num = mi_num.transform(X_eval_num)
     else:
         X_train_num = np.empty((len(X_train), 0), dtype=np.float64)
         X_eval_num = np.empty((len(X_eval), 0), dtype=np.float64)
 
-    # Imputasi fitur kategorikal (fit hanya di train, transform di eval/test)
     if cat_cols:
+        # Imputasi fitur kategorikal pakai modus train
         cat_imputer = SimpleImputer(strategy="most_frequent")
         X_train_cat = cat_imputer.fit_transform(X_train[cat_cols])
         X_eval_cat = cat_imputer.transform(X_eval[cat_cols])
 
         enc = OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=-1)
-        X_train_sk = np.hstack([X_train_num, enc.fit_transform(X_train_cat)])
-        X_eval_sk = np.hstack([X_eval_num, enc.transform(X_eval_cat)])
+        X_train_cat_enc = enc.fit_transform(X_train_cat)
+        X_eval_cat_enc = enc.transform(X_eval_cat)
+
+        # Hapus fitur kategorikal konstan lalu pilih berdasarkan Mutual Information
+        var_cat = VarianceThreshold(threshold=0.0)
+        keep_var_cat = var_cat.fit(X_train_cat_enc).get_support()
+        X_train_cat = X_train_cat[:, keep_var_cat]
+        X_eval_cat = X_eval_cat[:, keep_var_cat]
+        X_train_cat_enc = X_train_cat_enc[:, keep_var_cat]
+        X_eval_cat_enc = X_eval_cat_enc[:, keep_var_cat]
+
+        mi_cat = SelectPercentile(
+            score_func=partial(mutual_info_classif, discrete_features=True, random_state=RANDOM_SEED),
+            percentile=percentile,
+        )
+        keep_mi_cat = mi_cat.fit(X_train_cat_enc, y_train).get_support()
+        X_train_cat = X_train_cat[:, keep_mi_cat]
+        X_eval_cat = X_eval_cat[:, keep_mi_cat]
+        X_train_sk = np.hstack([X_train_num, X_train_cat_enc[:, keep_mi_cat]])
+        X_eval_sk = np.hstack([X_eval_num, X_eval_cat_enc[:, keep_mi_cat]])
     else:
         X_train_cat = np.empty((len(X_train), 0), dtype=object)
         X_eval_cat = np.empty((len(X_eval), 0), dtype=object)
@@ -85,14 +138,16 @@ def preprocess_features(X_train: pd.DataFrame, X_eval: pd.DataFrame, verbose: bo
         X_eval_sk = X_eval_num
 
     if verbose:
-        print("=== PREPROCESSING ===")
-        print(f"Fitur Numerik     : {len(num_cols)} kolom")
-        print(f"Fitur Kategorikal : {len(cat_cols)} kolom\n")
+        print("=== PREPROCESSING (FIT DI TRAIN ONLY) ===")
+        print(f"Numerik Awal               : {n_num_awal} kolom")
+        print(f"Lolos VarianceThreshold    : {n_num_var} kolom")
+        print(f"Ditransformasi (Skewed)    : {n_num_skew} kolom")
+        print(f"Terpilih MI ({percentile}%)          : {X_train_num.shape[1]} numerik, {X_train_cat.shape[1]} kategorikal\n")
 
     return (X_train_num, X_train_cat, X_train_sk), (X_eval_num, X_eval_cat, X_eval_sk)
 
 
-def evaluate_metrics(name: str, y_true, y_pred, y_proba, train_time: float) -> dict:
+def evaluate_metrics(name, y_true, y_pred, y_proba, train_time):
     return {
         "Model": name,
         "Accuracy": round(accuracy_score(y_true, y_pred), 4),
@@ -104,50 +159,53 @@ def evaluate_metrics(name: str, y_true, y_pred, y_proba, train_time: float) -> d
     }
 
 
-def generate_kaggle_submission(X_full: pd.DataFrame, y_full: pd.Series):
+def evaluate_cost_threshold(y_true, probabilities, threshold):
+    pred = (probabilities >= threshold).astype(int)
+    fp = np.sum((y_true == 0) & (pred == 1))
+    fn = np.sum((y_true == 1) & (pred == 0))
+    return {
+        "Threshold": round(threshold, 4),
+        "Total Cost": int(C_FP * fp + C_FN * fn),
+        "Accuracy": round(accuracy_score(y_true, pred), 4),
+        "Precision": round(precision_score(y_true, pred, pos_label=1, zero_division=0), 4),
+        "Recall": round(recall_score(y_true, pred, pos_label=1, zero_division=0), 4),
+        "F1-Score": round(f1_score(y_true, pred, pos_label=1, zero_division=0), 4),
+        "ROC-AUC": round(roc_auc_score(y_true, probabilities), 4),
+    }
+
+
+def generate_kaggle_submission(X_full, y_full):
     if not TEST_FILE.exists():
         raise FileNotFoundError(f"File test Kaggle tidak ditemukan di: {TEST_FILE}")
 
     test_df = pd.read_csv(TEST_FILE)
-
-    # Ambil ID dari test.csv (atau gunakan index jika kolom id tidak ada)
-    if ID_COL in test_df.columns:
-        test_ids = test_df[ID_COL]
-    else:
-        test_ids = np.arange(len(test_df))
-
-    # Pastikan urutan kolom fitur test.csv sama persis dengan X_full
+    test_ids = test_df[ID_COL] if ID_COL in test_df.columns else np.arange(len(test_df))
     X_kaggle_test = test_df[X_full.columns]
 
-    # Preprocessing terpisah: fit di full train, transform di Kaggle test
+    # Preprocessing terpisah: seluruh parameter di-fit di full train, lalu transform ke test
     (X_full_num, X_full_cat, _), (X_ktest_num, X_ktest_cat, _) = preprocess_features(
-        X_full, X_kaggle_test, verbose=False
+        X_full, y_full, X_kaggle_test, percentile=MI_PERCENTILE, verbose=False
     )
 
-    # Latih model from scratch terbaik (Bonus #5: Weighted Naive Bayes) pada seluruh data train
+    # Latih model from scratch terbaik (Bonus #5) pada seluruh data train
     nb_final = NaiveBayes(alpha=1.0, weighted=True).fit(X_full_num, X_full_cat, y_full)
 
-    # Simpan & muat ulang model (Wajib #6 & #7: Reproducibility)
+    # Simpan dan muat ulang model via utils.py agar reproducible
     model_save_path = OUTPUT_DIR / "naive_bayes_kaggle_final.pkl"
     save_model(nb_final, model_save_path)
     loaded_nb = load_model(model_save_path)
 
-    # Prediksi data test Kaggle
     preds = loaded_nb.predict(X_ktest_num, X_ktest_cat)
 
-    # Sesuaikan nama kolom & tipe data dengan sample_submission.csv jika tersedia
     if SAMPLE_SUB_FILE.exists():
         sample_sub = pd.read_csv(SAMPLE_SUB_FILE)
-        id_col_name, target_col_name = sample_sub.columns[0], sample_sub.columns[1]
+        id_col_name, target_col_name = sample_sub.columns[:2]
         submission = pd.DataFrame({
             id_col_name: test_df[id_col_name] if id_col_name in test_df.columns else test_ids,
             target_col_name: preds.astype(sample_sub[target_col_name].dtype),
         })
     else:
-        submission = pd.DataFrame({
-            ID_COL: test_ids,
-            TARGET_COL: preds,
-        })
+        submission = pd.DataFrame({ID_COL: test_ids, TARGET_COL: preds})
 
     sub_path = OUTPUT_DIR / "submission_naive_bayes.csv"
     submission.to_csv(sub_path, index=False)
@@ -167,7 +225,9 @@ def run_pipeline():
     )
     print(f"=== TRAIN - VALIDATION SPLIT ===\nTrain: {len(X_train)} | Val: {len(X_val)}\n")
 
-    (X_train_num, X_train_cat, X_train_sk), (X_val_num, X_val_cat, X_val_sk) = preprocess_features(X_train, X_val)
+    (X_train_num, X_train_cat, X_train_sk), (X_val_num, X_val_cat, X_val_sk) = preprocess_features(
+        X_train, y_train, X_val, percentile=MI_PERCENTILE, verbose=True
+    )
 
     # 1. Wajib #3: Naive Bayes Standar (From Scratch)
     t0 = time.time()
@@ -198,7 +258,16 @@ def run_pipeline():
     print("=== TABEL PERBANDINGAN MODEL ===")
     print(df_compare.to_string(index=False))
 
-    # 4. Wajib #6 & #7: Latih ulang di full train, save/load model, dan buat CSV Kaggle
+    # 4. Bonus #6: Evaluasi Cost-Sensitive (C_FN = 2 * C_FP)
+    opt_threshold = C_FP / (C_FP + C_FN)
+    df_cost = pd.DataFrame([
+        evaluate_cost_threshold(y_val, proba_opt, 0.5),
+        evaluate_cost_threshold(y_val, proba_opt, opt_threshold),
+    ], index=["Threshold Standar (0.5)", "Threshold Optimal Biaya (0.3333)"])
+    print(f"\n=== ANALISIS COST-SENSITIVE (C_FN={C_FN}, C_FP={C_FP}) ===")
+    print(df_cost.to_string())
+
+    # 5. Wajib #6 & #7: Latih ulang di full train, save/load model, dan buat CSV Kaggle
     generate_kaggle_submission(X, y)
 
 
