@@ -13,6 +13,7 @@ DATA_PATH = SRC_DIR / "dataset" / "klasifikasi_phishing" / "train.csv"
 OUT_PATH = SRC_DIR.parent / "output" / "naive_bayes_graph.png"
 
 
+# Visualisasi graf probabilistik terinspirasi dari Nature Scientific Reports (https://www.nature.com/articles/s41598-025-10291-9)
 def plot_bayesian_network():
     data = pd.read_csv(DATA_PATH)
     features = data.drop(columns=["id", "target"], errors="ignore")
@@ -21,6 +22,7 @@ def plot_bayesian_network():
     X_train_raw, _, y_train, _ = train_test_split(
         features, labels, test_size=0.2, random_state=42, stratify=labels
     )
+
     imputer = SimpleImputer(strategy="median")
     X_train = imputer.fit_transform(X_train_raw)
     X_cat = np.empty((len(X_train), 0), dtype=object)
