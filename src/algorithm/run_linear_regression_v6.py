@@ -96,9 +96,7 @@ def _minimum_gap(training):
     return by_age.quantile(0.005, interpolation="lower").clip(-1, 6).where(by_age.count().ge(25))
 
 
-def _calibrate(training, evaluation, positions, estimate):
-    known_outfield = positions.ne("Kiper") & positions.ne(v3.UNKNOWN)
-    scale = np.where(known_outfield, 0.12, 0.19) + 0.05 * evaluation["nilai_pasar"].isna().to_numpy()
+def _rating_log_masses(training, evaluation, estimate, scale):
     scale = scale[:, None]
     # Rating is integer valued. Use the logistic mass in each unit-width interval.
     candidates = np.rint(estimate)[:, None] + np.arange(-5, 6)
@@ -110,6 +108,13 @@ def _calibrate(training, evaluation, positions, estimate):
     older = evaluation["usia"].ge(31).fillna(False).to_numpy()[:, None]
     outside = np.maximum(lower - gap, 0) + np.where(older, np.maximum(gap - 1, 0), 0)
     log_mass -= 3 * np.where(np.isfinite(gap), outside, 0)
+    return candidates, log_mass
+
+
+def _calibrate(training, evaluation, positions, estimate):
+    known_outfield = positions.ne("Kiper") & positions.ne(v3.UNKNOWN)
+    scale = np.where(known_outfield, 0.12, 0.19) + 0.05 * evaluation["nilai_pasar"].isna().to_numpy()
+    candidates, log_mass = _rating_log_masses(training, evaluation, estimate, scale)
     probability = np.exp(log_mass - logsumexp(log_mass, axis=1, keepdims=True))
     return (probability * candidates).sum(axis=1)
 

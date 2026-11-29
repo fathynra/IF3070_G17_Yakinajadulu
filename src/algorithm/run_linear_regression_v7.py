@@ -94,7 +94,7 @@ def _predict(training, evaluation, *, baseline=None):
     return predictions
 
 
-def group_scores(validation, baseline, candidate):
+def group_scores(validation, baseline, candidate, *, models=("V6", "V7")):
     availability = _financial_groups(validation)
     labels = {
         (): "Nilai pasar dan klausul tersedia",
@@ -110,8 +110,8 @@ def group_scores(validation, baseline, candidate):
             target = validation.loc[mask, "target"].to_numpy(dtype=float)
             rows.append({
                 "kelompok": label, "n": len(target),
-                "RMSE V6": np.sqrt(np.mean(np.square(target - baseline[mask]))),
-                "RMSE V7": np.sqrt(np.mean(np.square(target - candidate[mask]))),
+                f"RMSE {models[0]}": np.sqrt(np.mean(np.square(target - baseline[mask]))),
+                f"RMSE {models[1]}": np.sqrt(np.mean(np.square(target - candidate[mask]))),
             })
     return pd.DataFrame(rows)
 
