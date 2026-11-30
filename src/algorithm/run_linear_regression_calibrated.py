@@ -23,25 +23,27 @@ ROLE_CONTEXT = [
 ]
 
 
-def _fit_robust_ridge(features, target):
+def _fit_robust_ridge(
+    features, target, *, alpha=v3.RATING_ALPHA, threshold=HUBER_THRESHOLD, max_iter=22, tolerance=1e-6,
+):
     """Minimize Huber loss with an L2 penalty via reweighted least squares."""
     X = features.to_numpy(dtype=float)
     y = target.to_numpy(dtype=float)
-    weights, intercept = v3._fit_ridge(features, target, v3.RATING_ALPHA)
-    for _ in range(22):
+    weights, intercept = v3._fit_ridge(features, target, alpha)
+    for _ in range(max_iter):
         residual = np.abs(X @ weights + intercept - y)
-        row_weights = HUBER_THRESHOLD / np.maximum(residual, HUBER_THRESHOLD)
+        row_weights = threshold / np.maximum(residual, threshold)
         x_mean = row_weights @ X / row_weights.sum()
         y_mean = row_weights @ y / row_weights.sum()
         root_weights = np.sqrt(row_weights)
         centered = (X - x_mean) * root_weights[:, None]
         gram = centered.T @ centered
-        gram[np.diag_indices_from(gram)] += len(X) * v3.RATING_ALPHA
+        gram[np.diag_indices_from(gram)] += len(X) * alpha
         updated = np.linalg.solve(gram, centered.T @ ((y - y_mean) * root_weights))
         new_intercept = y_mean - x_mean @ updated
         change = np.max(np.abs(X @ (updated - weights) + new_intercept - intercept))
         weights, intercept = updated, new_intercept
-        if change < 1e-6:
+        if change < tolerance:
             break
     return weights, intercept
 
