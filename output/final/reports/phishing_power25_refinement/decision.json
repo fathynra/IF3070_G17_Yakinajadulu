@@ -1,0 +1,20 @@
+{
+  "selected": {
+    "name": "power3",
+    "simplicity_rank": 2,
+    "configuration": {
+      "recipe": "reference_81",
+      "metric": "manhattan",
+      "k": 21,
+      "distance_power": 3.0
+    }
+  },
+  "selection": {
+    "candidate": "power3",
+    "best_mean": 0.9869957344507011,
+    "best_se": 0.0006051436812098655,
+    "eligibility_threshold": 0.9863905907694912
+  },
+  "new_submission_generated": true,
+  "outer_scores_used_for_selection": false
+}

@@ -6,6 +6,9 @@ from algorithm.utils import save_model, load_model
 #knn from scratch
 #intinya kan cari yang mirip sama data lain yang ada
 class KNN:
+    # KNN dari scratch. Referensi [4], hlm. 9/11/14; [21].
+    # Sumber: https://arxiv.org/html/2004.04523v2
+
     def __init__(self, n_neighbors=5, weighted=False, metric="euclidean", p=2):
         self.n_neighbors = n_neighbors
         self.weighted = weighted

@@ -12,3 +12,7 @@ __pycache__/
 
 # environment proyek
 .venv/
+
+# Keep only final output artifacts in Git.
+/output/*
+!/output/final/
