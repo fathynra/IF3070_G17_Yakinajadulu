@@ -81,7 +81,7 @@ Jalankan file Jupyter Notebook.
 | No. | Nama | NIM | Kontribusi |
 |:---:|---|:---:|---|
 | 1 | Fathimah Nurhumaida Ramadhani | 18223052 | Implementasi dan evaluasi KNN (from scratch dan scikit-learn), serta Utils |
-| 2 | Laras Hati Mahendra | 18223118 | Implementasi Gaussian Naive Bayes, Cost-Sensitive Classification, dan Bayesian Network |
+| 2 | Laras Hati Mahendra | 18223118 | Implementasi Gaussian Naive Bayes dan Cost-Sensitive Classification |
 | 3 | Daniel Wicaksana Godjali | 18224114 | Data preprocessing |
 | 4 | Muhammad Arkan Dhaifullah | 18224116 | Implementasi dan evaluasi Linear Regression (from scratch dan scikit-learn) |
 | 5 | Tyara Penelope Lumban Gaol | 18224122 | Data preprocessing, implementasi dan evaluasi DTL (from scratch dan scikit-learn), serta visualisasi |
