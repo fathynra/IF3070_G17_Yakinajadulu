@@ -65,8 +65,39 @@ Berdasarkan MAE validasi, pipeline L1 terpilih dilatih ulang dengan seluruh 12.8
 - `actual_vs_predicted.png` dan `residuals.png` untuk §2.4.4.
 - `convergence.png` untuk §2.3.5 atau lampiran analisis optimisasi.
 
+## Eksperimen lanjutan V8, V9, dan V10
+
+V9 menambahkan interaksi antara profil posisi dan atribut pemain, serta menyimulasikan fitur finansial dan posisi yang kosong pada salinan baris latih. Model memakai satu regresi L2 yang dilatih dengan batch gradient descent. Kalibrasi berbasis usia dan potensi diterapkan pada prediksi. V8 dan V10 memakai beberapa regresi dan menggabungkan prediksinya. Keduanya dilaporkan sebagai eksperimen Kaggle dengan prosedur pelatihan tersendiri. Implementasi OLS, L1, dan L2 pada §2.3.5 tetap menjadi dasar perbandingan dengan scikit-learn.
+
+V10 meneruskan pendekatan finansial V8. Untuk setiap pemain, model menilai sebelas kandidat rating bulat di sekitar estimasi dari atribut pemain. Regresi robust dengan loss Huber dan penalti L2 dilatih untuk memperkirakan log nilai pasar atau log klausul pelepasan dari kandidat rating, usia, selisih potensi dan rating, serta atribut lain. Galat finansial diskalakan menurut rating dan, untuk model nominal, kelompok usia. Jika keduanya tersedia, model juga menilai log rasio klausul pelepasan terhadap nilai pasar. Bukti finansial ini mengubah bobot kandidat rating. Rata-rata berbobot kandidat kemudian digabung dengan prediksi awal, dengan bobot yang bergantung pada ketersediaan data finansial dan posisi kiper. Rating aktual pemain validasi dan test tidak dimasukkan ke transformasi atau prediksi.
+
+Validasi silang menggunakan empat fold acak dengan seed 91723. Setiap pemain memperoleh satu prediksi dari model yang dilatih pada tiga fold lainnya. RMSE gabungan dihitung dari semua 12.883 prediksi tersebut. Baris L2 dasar memakai protokol empat fold yang sama untuk menyediakan acuan V9, V8, dan V10.
+
+| Model | RMSE gabungan |
+|---|---:|
+| L2 dasar | 1,414106 |
+| V8 | 0,341802 |
+| V9 | 0,374479 |
+| V10 | 0,324910 |
+
+V10 menurunkan RMSE gabungan dibanding V8 sebesar 0,016892 poin atau sekitar 4,94%. RMSE V10 juga lebih rendah pada keempat fold. Pada holdout 80:20 dengan seed 29042026, V10 mencapai MAE 0,205031, RMSE 0,334846 dan $R^2=0{,}997685$. V8 pada holdout yang sama mencapai MAE 0,235128, RMSE 0,348434 dan $R^2=0{,}997494$.
+
+| Kelompok validasi silang | Pemain | RMSE V8 | RMSE V10 |
+|---|---:|---:|---:|
+| Nilai pasar dan klausul tersedia | 10.153 | 0,333758 | 0,315163 |
+| Nilai pasar kosong, klausul tersedia | 1.738 | 0,389752 | 0,384087 |
+| Klausul kosong, nilai pasar tersedia | 798 | 0,314894 | 0,283588 |
+| Nilai pasar dan klausul kosong | 194 | 0,399530 | 0,399530 |
+| Posisi utama kosong | 566 | 0,444711 | 0,440657 |
+| Kiper dengan statistik kiper yang kosong | 51 | 0,616261 | 0,603584 |
+
+Perbaikan terbesar dalam pembagian berdasarkan ketersediaan data finansial muncul ketika hanya nilai pasar tersedia. Kedua versi memberi hasil yang sama ketika nilai pasar dan klausul sama-sama kosong. Kiper dengan statistik kosong masih memiliki RMSE tertinggi di antara kelompok yang ditampilkan dan hanya berjumlah 51 pemain. Hasil ini berasal dari distribusi dataset kompetisi. Evaluasi pada musim atau populasi pemain lain belum dilakukan.
+
+Untuk submission V10, tahap pelatihan memakai seluruh 12.883 pemain berlabel. Berkas `src/kaggle_submission/submission_linear_regression_v10.csv` berisi 5.522 prediksi hingga dengan rentang 46,211–90,065, dalam urutan ID pada `sample_submission.csv`. Eksekusi ulang semua sel notebook mandiri mereproduksi hasil empat fold dan menghasilkan CSV yang identik dengan berkas tersebut. SHA-256 CSV adalah `23a604fe4fbe75d2070ff80fdcdf71b93cf120711905c8e322ded818bced7bde`. Angka evaluasi V10 di atas berasal dari validasi lokal. Skor leaderboard V10 belum terverifikasi. [Notebook V10](../src/prediksi_bola_v10.ipynb)
+
 ## Catatan untuk review dan form penggunaan AI
 
 - Codex membantu mengaudit repo dan dataset, merancang serta menulis model NumPy, mengekstrak parameter preprocessing yang dapat disimpan dari utilitas kelompok, mengintegrasikan notebook, dan membuat pengujian, artefak, serta draf laporan. Codex menjalankan evaluasi, memeriksa grafik dan memverifikasi bahwa dua run CLI serta sel notebook menghasilkan submission yang identik byte demi byte. SHA-256 CSV adalah `9d76193bb464a3519756c4335f6fc6776eac8d48fd7b522fea2e777ce534ca69`.
 - Sumber eksternal yang dipakai adalah Parikh dan Boyd untuk pembaruan proximal dan efisiensi Gram matrix, serta dokumentasi scikit-learn untuk penyetaraan objektif dan solver. Pembersihan dan transformasi diadaptasi dari utilitas kelompok yang sudah ada di repo.
-- Cocokkan dengan spesifikasi v1.2 halaman 12–13 sebelum finalisasi, terutama granularitas metode L1 yang diperbolehkan, ketentuan seleksi fitur/PCA, metrik wajib, format sitasi, form AI, dan konvensi lokasi artefak submission. PDF spesifikasi dan laporan kelompok tidak tersedia di workspace saat pekerjaan ini dijalankan. Masukkan naskah dan gambar ke laporan kelompok serta unggah CSV melalui akun Kaggle kelompok.
+- Codex menyusun pembahasan eksperimen V8, V9, dan V10 dari hasil evaluasi lokal, lalu menata notebook V10 mengikuti template tugas.
+- Untuk penggabungan ke laporan kelompok, cocokkan kembali spesifikasi v1.2 halaman 12–13, termasuk metode L1, seleksi fitur/PCA, metrik, format sitasi, form AI, dan ketentuan eksperimen Kaggle. Naskah ini mencakup bagian regresi dari workspace.
