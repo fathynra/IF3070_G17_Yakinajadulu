@@ -12,7 +12,7 @@ SRC_DIR = Path(__file__).resolve().parents[1]
 DATA_PATH = SRC_DIR / "dataset" / "klasifikasi_phishing" / "train.csv"
 OUT_PATH = SRC_DIR.parent / "output" / "naive_bayes_graph.png"
 
-
+#GRAPH NB
 # Visualisasi graf probabilistik terinspirasi dari Nature Scientific Reports (https://www.nature.com/articles/s41598-025-10291-9)
 def plot_bayesian_network():
     data = pd.read_csv(DATA_PATH)

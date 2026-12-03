@@ -1,7 +1,8 @@
 import numpy as np
 from sklearn.naive_bayes import GaussianNB
 
-
+# penyelesaiannya dibikin numerik 
+# 
 # Implementasi Mixed Naive Bayes (Gaussian + Categorical) from scratch
 class NaiveBayes:
     def __init__(self, alpha=1.0, var_smoothing=1e-9, weighted=False):
@@ -112,12 +113,12 @@ class NaiveBayes:
         log_norm = max_log + np.log(np.sum(np.exp(jll - max_log), axis=1, keepdims=True))
         return np.exp(jll - log_norm)
 
-    # Pilih kelas dengan nilai joint log-likelihood tertinggi
+    # Pilih kelas dengan nilai joint log-likelihood tertinggi (predict -> sumbisi kaggle)
     def predict(self, X_num, X_cat):
         return self.classes[np.argmax(self._joint_log_likelihood(X_num, X_cat), axis=1)]
 
 
-# Kelas pembanding menggunakan GaussianNB dari scikit-learn
+# scikit-learn dipakai pada Gaussian NB
 class NaiveBayesScikitLearn(GaussianNB):
     def __init__(self, priors=None, var_smoothing=1e-9):
         super().__init__(
