@@ -2,41 +2,10 @@ import numpy as np
 from sklearn.naive_bayes import GaussianNB
 
 class NaiveBayes:
-    def __init__(self, alpha=1.0, var_smoothing=1e-9, weighted=False):
+    def __init__(self, alpha=1.0, var_smoothing=1e-9):
         self.alpha = alpha
         self.var_smoothing = var_smoothing
-        self.weighted = weighted
         self.classes = None
-
-    def _compute_mi_weights(self, X_num, X_cat, y, n_bins=10):
-        _, y_idx = np.unique(y, return_inverse=True)
-        py = np.bincount(y_idx) / len(y)
-
-        cols = [
-            np.digitize(X_num[:, j], np.histogram_bin_edges(X_num[:, j], bins=n_bins)[:-1])
-            for j in range(X_num.shape[1])
-        ]
-        cols += [
-            np.unique(X_cat[:, j], return_inverse=True)[1]
-            for j in range(X_cat.shape[1])
-        ]
-
-        weights = []
-        for col in cols:
-            _, x_idx = np.unique(col, return_inverse=True)
-            px = np.bincount(x_idx) / len(y)
-            joint = np.zeros((len(px), len(py)))
-            np.add.at(joint, (x_idx, y_idx), 1.0 / len(y))
-            mask = joint > 0
-            mi = np.sum(joint[mask] * np.log(
-                joint[mask] / (px[:, None] * py[None, :])[mask]
-            ))
-            weights.append(max(mi, 1e-6))
-
-        if not weights:
-            return np.ones(0)
-        weights = np.array(weights)
-        return weights / np.mean(weights)
 
     def fit(self, X_num, X_cat, y):
         y = np.asarray(y)
@@ -62,11 +31,6 @@ class NaiveBayes:
             ])
             self.cat_log_prob_.append(np.log(probs))
 
-        n_feat = X_num.shape[1] + X_cat.shape[1]
-        self.feature_weights_ = (
-            self._compute_mi_weights(X_num, X_cat, y)
-            if self.weighted else np.ones(n_feat)
-        )
         return self
 
     def _joint_log_likelihood(self, X_num, X_cat):
@@ -76,15 +40,13 @@ class NaiveBayes:
         jll = np.tile(self.class_log_prior_, (n, 1))
 
         if X_num.shape[1] > 0:
-            w_num = self.feature_weights_[:X_num.shape[1]]
             for i in range(len(self.classes)):
                 log_p = -0.5 * (
                     np.log(2 * np.pi * self.var_[i])
                     + ((X_num - self.theta_[i]) ** 2) / self.var_[i]
                 )
-                jll[:, i] += log_p @ w_num
+                jll[:, i] += log_p.sum(axis=1)
 
-        w_cat = self.feature_weights_[X_num.shape[1]:]
         for j in range(X_cat.shape[1]):
             cats, log_p = self.cat_cats_[j], self.cat_log_prob_[j]
             class_counts = self.class_count_
@@ -97,7 +59,7 @@ class NaiveBayes:
                 values = np.full(len(idx), unseen_log_prob[i])
                 known = idx >= 0
                 values[known] = log_p[i, idx[known]]
-                jll[:, i] += w_cat[j] * values
+                jll[:, i] += values
         return jll
 
     def predict_proba(self, X_num, X_cat):
