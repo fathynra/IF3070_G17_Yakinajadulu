@@ -1,4 +1,5 @@
 import numpy as np
+from numpy.typing import NDArray
 from sklearn.naive_bayes import GaussianNB
 
 class NaiveBayes:
@@ -78,3 +79,20 @@ class NaiveBayesScikitLearn(GaussianNB):
             priors=priors,
             var_smoothing=var_smoothing,
         )
+
+
+def fit_gaussian_nb(
+    values: NDArray[np.float64], labels: NDArray[np.int64], relative_smoothing: float,
+) -> NaiveBayes:
+    """Convert relative smoothing to an absolute variance before fitting."""
+    maximum_variance: float = float(np.var(values, axis=0).max())
+    if not np.isfinite(values).all() or maximum_variance <= 0 or relative_smoothing <= 0:
+        raise ValueError('Gaussian NB memerlukan matriks finite, variansi positif dan smoothing positif.')
+    model: NaiveBayes = NaiveBayes(alpha=1.0, var_smoothing=relative_smoothing * maximum_variance)
+    return model.fit(values.copy(), None, labels.copy())
+
+
+def nb_probabilities(model: NaiveBayes, values: NDArray[np.float64]) -> NDArray[np.float64]:
+    """Return the probability of phishing for each row."""
+    positive_index: int = int(np.flatnonzero(model.classes == 1)[0])
+    return np.asarray(model.predict_proba(values, None)[:, positive_index], dtype=np.float64)
