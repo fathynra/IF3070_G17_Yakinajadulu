@@ -58,7 +58,7 @@ cd IF3070_G17_Yakinajadulu
 
 ### 3. Install Dependencies
 
-Pastikan Python sudah terinstal, kemudian install library yang
+Pastikan Python sudah terinstall, kemudian install library yang
 diperlukan:
 
 ``` bash
@@ -67,7 +67,7 @@ pip install numpy pandas scikit-learn matplotlib seaborn jupyter
 
 ### 4. Jalankan Notebook
 
-Masuk ke folder `src`:
+Masuk ke folder src:
 
 ``` bash
 cd src
@@ -78,44 +78,16 @@ Jalankan file Jupyter Notebook.
 
 ## Authors
 
-  -----------------------------------------------------------------------
-  No                Nama              NIM               Kontribusi
-  ----------------- ----------------- ----------------- -----------------
-  1                 **Fathimah        18223052          Implementasi dan
-                    Nurhumaida                          evaluasi KNN
-                    Ramadhani**                         (from scratch dan
-                                                        scikit-learn),
-                                                        serta Utils
+| No. | Nama | NIM | Kontribusi |
+|:---:|---|:---:|---|
+| 1 | Fathimah Nurhumaida Ramadhani | 18223052 | Implementasi dan evaluasi KNN (from scratch dan scikit-learn), serta Utils |
+| 2 | Laras Hati Mahendra | 18223118 | Implementasi Gaussian Naive Bayes, Cost-Sensitive Classification, dan Bayesian Network |
+| 3 | Daniel Wicaksana Godjali | 18224114 | Data preprocessing |
+| 4 | Muhammad Arkan Dhaifullah | 18224116 | Implementasi dan evaluasi Linear Regression (from scratch dan scikit-learn) |
+| 5 | Tyara Penelope Lumban Gaol | 18224122 | Data preprocessing, implementasi dan evaluasi DTL (from scratch dan scikit-learn), serta visualisasi |
 
-  2                 **Laras Hati      18223118          Implementasi
-                    Mahendra**                          Gaussian Naive
-                                                        Bayes,
-                                                        Cost-Sensitive
-                                                        Classification,
-                                                        dan Bayesian
-                                                        Network
+---
 
-  3                 **Daniel          18224114          Data
-                    Wicaksana                           preprocessing
-                    Godjali**                           
-
-  4                 **Muhammad Arkan  18224116          Implementasi dan
-                    Dhaifullah**                        evaluasi Linear
-                                                        Regression (from
-                                                        scratch dan
-                                                        scikit-learn)
-
-  5                 **Tyara Penelope  18224122          Data
-                    Lumban Gaol**                       preprocessing,
-                                                        implementasi dan
-                                                        evaluasi DTL
-                                                        (from scratch dan
-                                                        scikit-learn),
-                                                        serta visualisasi
-  -----------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-Institut Teknologi Bandung (ITB)\
-IF3070 Dasar Inteligensi Artifisial\
+Institut Teknologi Bandung (ITB)  
+IF3070 Dasar Inteligensi Artifisial  
 2026/2027
