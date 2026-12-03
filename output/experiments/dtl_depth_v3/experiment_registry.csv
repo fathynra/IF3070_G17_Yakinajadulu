@@ -1,0 +1,4 @@
+run,validation_auc,kaggle_auc,status,max_depth
+baseline_v1,0.9498869554685292,0.95227,Kaggle score reported by user,8
+preprocessing_v2,0.946319375646357,0.95636,Kaggle score reported by user,8
+depth_v3,0.9539359062351512,0.96237,Kaggle score reported by user,6

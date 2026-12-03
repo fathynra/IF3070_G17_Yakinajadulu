@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "representation": "standard",
+    "feature_count": 15,
+    "metric": "euclidean",
+    "k": 21,
+    "weights": "distance"
+  },
+  "selected": {
+    "representation": "quantile_uniform",
+    "feature_count": 81,
+    "metric": "manhattan",
+    "k": 11,
+    "weights": "distance"
+  }
+}

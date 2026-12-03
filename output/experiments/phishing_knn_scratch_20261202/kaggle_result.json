@@ -1,0 +1,12 @@
+{
+  "candidate": "gain_60_k31_p4",
+  "metric": "ROC-AUC",
+  "kaggle_auc_user_reported": 0.98779,
+  "previous_best_auc_user_reported": 0.98762,
+  "absolute_improvement": 0.00017,
+  "source": "User report in chat after receiving the scratch candidate submission.",
+  "leaderboard_split": null,
+  "upload_filename_independently_verified": false,
+  "local_submission_file": "output/experiments/phishing_knn_scratch_20261202/submission_knn_scratch.csv",
+  "local_submission_sha256": "05e34bb340c624f736cc29f89c4b3649d189115a327ad927d1a36f24634524b4"
+}

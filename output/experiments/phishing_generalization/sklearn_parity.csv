@@ -1,0 +1,3 @@
+model,maximum_probability_difference,sklearn_roc_auc
+reference_098265,3.3306690738754696e-16,0.983659785650177
+selected_conservative,3.3306690738754696e-16,0.9849618164144386

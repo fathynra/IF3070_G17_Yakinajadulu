@@ -1,0 +1,981 @@
+{
+  "candidates": [
+    {
+      "name": "reference_81_k15_p2",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 2.0
+    },
+    {
+      "name": "reference_81_k15_p3",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 3.0
+    },
+    {
+      "name": "reference_81_k15_p3.5",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 3.5
+    },
+    {
+      "name": "reference_81_k15_p4",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 4.0
+    },
+    {
+      "name": "reference_81_k21_p2",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 2.0
+    },
+    {
+      "name": "reference_81_k21_p3",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.0
+    },
+    {
+      "name": "reference_81_k21_p3.5",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.5
+    },
+    {
+      "name": "reference_81_k21_p4",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 4.0
+    },
+    {
+      "name": "reference_81_k31_p2",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 2.0
+    },
+    {
+      "name": "reference_81_k31_p3",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 3.0
+    },
+    {
+      "name": "reference_81_k31_p3.5",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 3.5
+    },
+    {
+      "name": "reference_81_k31_p4",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "missing_quarter_k15_p2",
+      "variant": {
+        "name": "missing_quarter",
+        "recipe": "missing_quarter",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 2.0
+    },
+    {
+      "name": "missing_quarter_k15_p3",
+      "variant": {
+        "name": "missing_quarter",
+        "recipe": "missing_quarter",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 3.0
+    },
+    {
+      "name": "missing_quarter_k15_p3.5",
+      "variant": {
+        "name": "missing_quarter",
+        "recipe": "missing_quarter",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 3.5
+    },
+    {
+      "name": "missing_quarter_k15_p4",
+      "variant": {
+        "name": "missing_quarter",
+        "recipe": "missing_quarter",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 4.0
+    },
+    {
+      "name": "missing_quarter_k21_p2",
+      "variant": {
+        "name": "missing_quarter",
+        "recipe": "missing_quarter",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 2.0
+    },
+    {
+      "name": "missing_quarter_k21_p3",
+      "variant": {
+        "name": "missing_quarter",
+        "recipe": "missing_quarter",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.0
+    },
+    {
+      "name": "missing_quarter_k21_p3.5",
+      "variant": {
+        "name": "missing_quarter",
+        "recipe": "missing_quarter",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.5
+    },
+    {
+      "name": "missing_quarter_k21_p4",
+      "variant": {
+        "name": "missing_quarter",
+        "recipe": "missing_quarter",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 4.0
+    },
+    {
+      "name": "missing_quarter_k31_p2",
+      "variant": {
+        "name": "missing_quarter",
+        "recipe": "missing_quarter",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 2.0
+    },
+    {
+      "name": "missing_quarter_k31_p3",
+      "variant": {
+        "name": "missing_quarter",
+        "recipe": "missing_quarter",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 3.0
+    },
+    {
+      "name": "missing_quarter_k31_p3.5",
+      "variant": {
+        "name": "missing_quarter",
+        "recipe": "missing_quarter",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 3.5
+    },
+    {
+      "name": "missing_quarter_k31_p4",
+      "variant": {
+        "name": "missing_quarter",
+        "recipe": "missing_quarter",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "missing_full_k15_p2",
+      "variant": {
+        "name": "missing_full",
+        "recipe": "missing_full",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 2.0
+    },
+    {
+      "name": "missing_full_k15_p3",
+      "variant": {
+        "name": "missing_full",
+        "recipe": "missing_full",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 3.0
+    },
+    {
+      "name": "missing_full_k15_p3.5",
+      "variant": {
+        "name": "missing_full",
+        "recipe": "missing_full",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 3.5
+    },
+    {
+      "name": "missing_full_k15_p4",
+      "variant": {
+        "name": "missing_full",
+        "recipe": "missing_full",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 4.0
+    },
+    {
+      "name": "missing_full_k21_p2",
+      "variant": {
+        "name": "missing_full",
+        "recipe": "missing_full",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 2.0
+    },
+    {
+      "name": "missing_full_k21_p3",
+      "variant": {
+        "name": "missing_full",
+        "recipe": "missing_full",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.0
+    },
+    {
+      "name": "missing_full_k21_p3.5",
+      "variant": {
+        "name": "missing_full",
+        "recipe": "missing_full",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.5
+    },
+    {
+      "name": "missing_full_k21_p4",
+      "variant": {
+        "name": "missing_full",
+        "recipe": "missing_full",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 4.0
+    },
+    {
+      "name": "missing_full_k31_p2",
+      "variant": {
+        "name": "missing_full",
+        "recipe": "missing_full",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 2.0
+    },
+    {
+      "name": "missing_full_k31_p3",
+      "variant": {
+        "name": "missing_full",
+        "recipe": "missing_full",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 3.0
+    },
+    {
+      "name": "missing_full_k31_p3.5",
+      "variant": {
+        "name": "missing_full",
+        "recipe": "missing_full",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 3.5
+    },
+    {
+      "name": "missing_full_k31_p4",
+      "variant": {
+        "name": "missing_full",
+        "recipe": "missing_full",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "categories_missing_k15_p2",
+      "variant": {
+        "name": "categories_missing",
+        "recipe": "categories_missing",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 2.0
+    },
+    {
+      "name": "categories_missing_k15_p3",
+      "variant": {
+        "name": "categories_missing",
+        "recipe": "categories_missing",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 3.0
+    },
+    {
+      "name": "categories_missing_k15_p3.5",
+      "variant": {
+        "name": "categories_missing",
+        "recipe": "categories_missing",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 3.5
+    },
+    {
+      "name": "categories_missing_k15_p4",
+      "variant": {
+        "name": "categories_missing",
+        "recipe": "categories_missing",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 4.0
+    },
+    {
+      "name": "categories_missing_k21_p2",
+      "variant": {
+        "name": "categories_missing",
+        "recipe": "categories_missing",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 2.0
+    },
+    {
+      "name": "categories_missing_k21_p3",
+      "variant": {
+        "name": "categories_missing",
+        "recipe": "categories_missing",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.0
+    },
+    {
+      "name": "categories_missing_k21_p3.5",
+      "variant": {
+        "name": "categories_missing",
+        "recipe": "categories_missing",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.5
+    },
+    {
+      "name": "categories_missing_k21_p4",
+      "variant": {
+        "name": "categories_missing",
+        "recipe": "categories_missing",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 4.0
+    },
+    {
+      "name": "categories_missing_k31_p2",
+      "variant": {
+        "name": "categories_missing",
+        "recipe": "categories_missing",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 2.0
+    },
+    {
+      "name": "categories_missing_k31_p3",
+      "variant": {
+        "name": "categories_missing",
+        "recipe": "categories_missing",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 3.0
+    },
+    {
+      "name": "categories_missing_k31_p3.5",
+      "variant": {
+        "name": "categories_missing",
+        "recipe": "categories_missing",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 3.5
+    },
+    {
+      "name": "categories_missing_k31_p4",
+      "variant": {
+        "name": "categories_missing",
+        "recipe": "categories_missing",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "binary_half_k15_p2",
+      "variant": {
+        "name": "binary_half",
+        "recipe": "binary_half",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 2.0
+    },
+    {
+      "name": "binary_half_k15_p3",
+      "variant": {
+        "name": "binary_half",
+        "recipe": "binary_half",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 3.0
+    },
+    {
+      "name": "binary_half_k15_p3.5",
+      "variant": {
+        "name": "binary_half",
+        "recipe": "binary_half",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 3.5
+    },
+    {
+      "name": "binary_half_k15_p4",
+      "variant": {
+        "name": "binary_half",
+        "recipe": "binary_half",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 4.0
+    },
+    {
+      "name": "binary_half_k21_p2",
+      "variant": {
+        "name": "binary_half",
+        "recipe": "binary_half",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 2.0
+    },
+    {
+      "name": "binary_half_k21_p3",
+      "variant": {
+        "name": "binary_half",
+        "recipe": "binary_half",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.0
+    },
+    {
+      "name": "binary_half_k21_p3.5",
+      "variant": {
+        "name": "binary_half",
+        "recipe": "binary_half",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.5
+    },
+    {
+      "name": "binary_half_k21_p4",
+      "variant": {
+        "name": "binary_half",
+        "recipe": "binary_half",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 4.0
+    },
+    {
+      "name": "binary_half_k31_p2",
+      "variant": {
+        "name": "binary_half",
+        "recipe": "binary_half",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 2.0
+    },
+    {
+      "name": "binary_half_k31_p3",
+      "variant": {
+        "name": "binary_half",
+        "recipe": "binary_half",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 3.0
+    },
+    {
+      "name": "binary_half_k31_p3.5",
+      "variant": {
+        "name": "binary_half",
+        "recipe": "binary_half",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 3.5
+    },
+    {
+      "name": "binary_half_k31_p4",
+      "variant": {
+        "name": "binary_half",
+        "recipe": "binary_half",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "quantiles_1024_k15_p2",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 2.0
+    },
+    {
+      "name": "quantiles_1024_k15_p3",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 3.0
+    },
+    {
+      "name": "quantiles_1024_k15_p3.5",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 3.5
+    },
+    {
+      "name": "quantiles_1024_k15_p4",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 15,
+      "power": 4.0
+    },
+    {
+      "name": "quantiles_1024_k21_p2",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 2.0
+    },
+    {
+      "name": "quantiles_1024_k21_p3",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.0
+    },
+    {
+      "name": "quantiles_1024_k21_p3.5",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.5
+    },
+    {
+      "name": "quantiles_1024_k21_p4",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 4.0
+    },
+    {
+      "name": "quantiles_1024_k31_p2",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 2.0
+    },
+    {
+      "name": "quantiles_1024_k31_p3",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 3.0
+    },
+    {
+      "name": "quantiles_1024_k31_p3.5",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 3.5
+    },
+    {
+      "name": "quantiles_1024_k31_p4",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "gain_60_k15_p2",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 15,
+      "power": 2.0
+    },
+    {
+      "name": "gain_60_k15_p3",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 15,
+      "power": 3.0
+    },
+    {
+      "name": "gain_60_k15_p3.5",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 15,
+      "power": 3.5
+    },
+    {
+      "name": "gain_60_k15_p4",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 15,
+      "power": 4.0
+    },
+    {
+      "name": "gain_60_k21_p2",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 21,
+      "power": 2.0
+    },
+    {
+      "name": "gain_60_k21_p3",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 21,
+      "power": 3.0
+    },
+    {
+      "name": "gain_60_k21_p3.5",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 21,
+      "power": 3.5
+    },
+    {
+      "name": "gain_60_k21_p4",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 21,
+      "power": 4.0
+    },
+    {
+      "name": "gain_60_k31_p2",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 31,
+      "power": 2.0
+    },
+    {
+      "name": "gain_60_k31_p3",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 31,
+      "power": 3.0
+    },
+    {
+      "name": "gain_60_k31_p3.5",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 31,
+      "power": 3.5
+    },
+    {
+      "name": "gain_60_k31_p4",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "gain_40_k15_p2",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 15,
+      "power": 2.0
+    },
+    {
+      "name": "gain_40_k15_p3",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 15,
+      "power": 3.0
+    },
+    {
+      "name": "gain_40_k15_p3.5",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 15,
+      "power": 3.5
+    },
+    {
+      "name": "gain_40_k15_p4",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 15,
+      "power": 4.0
+    },
+    {
+      "name": "gain_40_k21_p2",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 21,
+      "power": 2.0
+    },
+    {
+      "name": "gain_40_k21_p3",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 21,
+      "power": 3.0
+    },
+    {
+      "name": "gain_40_k21_p3.5",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 21,
+      "power": 3.5
+    },
+    {
+      "name": "gain_40_k21_p4",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 21,
+      "power": 4.0
+    },
+    {
+      "name": "gain_40_k31_p2",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 31,
+      "power": 2.0
+    },
+    {
+      "name": "gain_40_k31_p3",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 31,
+      "power": 3.0
+    },
+    {
+      "name": "gain_40_k31_p3.5",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 31,
+      "power": 3.5
+    },
+    {
+      "name": "gain_40_k31_p4",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 31,
+      "power": 4.0
+    }
+  ],
+  "reference": "reference_81_k21_p3.5",
+  "screen_folds": 3,
+  "screen_seed": 1729,
+  "confirmation_folds": 5,
+  "confirmation_seed": 20261202,
+  "shortlist_size": 4,
+  "selection_rule": "Highest confirmation mean AUC, positive delta and >=3/5 wins versus reference; otherwise retain reference.",
+  "validation_is_historical": true,
+  "confirmation_is_independent_test": false,
+  "kaggle_test_used_for_selection": false,
+  "train_sha256": "482d24bc816aa12e40f8105f1742ce9c6dafeceb208248e394468249eddced1d",
+  "versions": {
+    "numpy": "2.2.5",
+    "pandas": "2.2.3",
+    "scipy": "1.15.2",
+    "scikit-learn": "1.7.1"
+  }
+}

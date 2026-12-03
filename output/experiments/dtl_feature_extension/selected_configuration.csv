@@ -1,0 +1,2 @@
+candidate,features,max_depth,min_samples_leaf,roc_auc_mean,roc_auc_std,training_auc_mean,accuracy_mean,f1_macro_mean,leaves_mean,fit_seconds_mean,delta_vs_control,training_validation_gap
+gain_15_depth_6_leaf_20,15,6,20,0.9656809802115464,0.0022324277432940014,0.9772882833480553,0.9150559355243971,0.9150533614815058,40.666666666666664,0.24210203333344302,0.0,0.011607303136508929

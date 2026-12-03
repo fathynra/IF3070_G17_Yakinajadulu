@@ -346,4 +346,4 @@ def run_experiment(project_root: Path, output: Path) -> pd.DataFrame:
 
 if __name__ == "__main__":
     root: Path = Path(__file__).resolve().parents[2]
-    run_experiment(root, root / "output" / "phishing_knn_scratch_20261202")
+    run_experiment(root, root / "output" / "experiments" / "phishing_knn_scratch_20261202")

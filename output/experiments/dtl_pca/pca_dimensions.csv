@@ -1,0 +1,5 @@
+representation,components,retained_variance
+pca_full,81,1.0
+pca_90,56,0.9067231575440363
+pca_95,63,0.9512716279850816
+pca_99,73,0.9907381016821958

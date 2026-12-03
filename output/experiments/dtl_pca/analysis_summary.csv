@@ -1,0 +1,9 @@
+kesimpulan
+"Kontrol V3 original_81 depth 6: mean CV 0.957299, validation ROC-AUC 0.953936."
+"Pilihan keseluruhan dari CV: original_81, depth 6, mean CV 0.957299."
+"Terbaik di antara PCA dari CV: pca_95, depth 6, mean CV 0.926203; delta CV terhadap kontrol V3 -0.031095."
+Kandidat PCA tersebut: validation ROC-AUC 0.923840; delta terhadap kontrol V3 -0.030096.
+Accuracy validation kontrol 0.8984; kandidat PCA 0.8505.
+"PCA mempertahankan variansi, bukan menjamin informasi target terpelihara. Bandingkan pca_full dengan PCA reduksi untuk memisahkan rotasi dan pembuangan komponen."
+Tree tidak membutuhkan fitur Gaussian atau independen. PCA mengubah koordinat aturan sehingga manfaatnya harus diuji terpisah dari Naive Bayes.
+Pemilihan memakai training CV; validation pernah dilihat pada eksperimen terdahulu. Eksperimen ini tidak menghasilkan atau mengirim submission Kaggle baru.

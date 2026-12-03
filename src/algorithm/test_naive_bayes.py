@@ -9,7 +9,7 @@ from sklearn.preprocessing import OrdinalEncoder
 CURRENT_DIR = Path(__file__).resolve().parent
 SRC_DIR = CURRENT_DIR if CURRENT_DIR.name == "src" else CURRENT_DIR.parent
 ROOT_DIR = SRC_DIR.parent
-OUTPUT_DIR = ROOT_DIR / "output"
+OUTPUT_DIR = ROOT_DIR / "output" / "experiments" / "naive_bayes_baseline"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 for candidate_dir in [CURRENT_DIR, SRC_DIR, SRC_DIR / "algorithm", SRC_DIR / "models", SRC_DIR / "utils"]:

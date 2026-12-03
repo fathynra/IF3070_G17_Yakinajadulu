@@ -230,7 +230,7 @@ def refinement_candidates() -> tuple[Candidate, ...]:
 def run_local_refinement(project_root: Path, output: Path) -> pd.DataFrame:
     # Uji variasi di sekitar konfigurasi pangkat 2.
     study: RefinementStudy = {
-        "reference_relative_path": "output/phishing_generalization/submission_knn_conservative.csv",
+        "reference_relative_path": "output/experiments/phishing_generalization/submission_knn_conservative.csv",
         "reference_sha256": "de2f5be510b9d248b17da9b2353767d1ec2fa1719746e003d2abfb77c23268ed",
         "reference_kaggle_auc": 0.98687, "candidates": refinement_candidates(),
         "outer_seed": 20261202, "final_selection_seed": 20261208,
@@ -253,7 +253,7 @@ def power25_refinement_candidates() -> tuple[Candidate, ...]:
 def run_power25_refinement(project_root: Path, output: Path) -> pd.DataFrame:
     # Uji variasi di sekitar konfigurasi pangkat 2,5.
     study: RefinementStudy = {
-        "reference_relative_path": "output/phishing_refinement/submission_knn_k21_power2_5.csv",
+        "reference_relative_path": "output/experiments/phishing_refinement/submission_knn_k21_power2_5.csv",
         "reference_sha256": "efd4480bf663cb67d4c8a10b8c48851a7ccbe9cf37839a3d6d8388d171378f69",
         "reference_kaggle_auc": 0.98713, "candidates": power25_refinement_candidates(),
         "outer_seed": 20261210, "final_selection_seed": 20261216,
@@ -338,7 +338,7 @@ def export_power25_submission(project_root: Path, output: Path) -> Path:
     candidate: Candidate = next(candidate for candidate in refinement_candidates() if candidate["name"] == "power2_5")
     return export_experimental_submission(
         project_root, output, candidate,
-        "output/phishing_generalization/submission_knn_conservative.csv",
+        "output/experiments/phishing_generalization/submission_knn_conservative.csv",
         "de2f5be510b9d248b17da9b2353767d1ec2fa1719746e003d2abfb77c23268ed",
         "k21_power2_5",
     )
@@ -356,7 +356,7 @@ def export_power25_challenger(project_root: Path, output: Path) -> Path:
     stem: str = f"k{configuration['k']}_power{configuration['distance_power']:g}".replace(".", "_")
     return export_experimental_submission(
         project_root, output, candidate,
-        "output/phishing_refinement/submission_knn_k21_power2_5.csv",
+        "output/experiments/phishing_refinement/submission_knn_k21_power2_5.csv",
         "efd4480bf663cb67d4c8a10b8c48851a7ccbe9cf37839a3d6d8388d171378f69", stem,
     )
 
@@ -547,4 +547,4 @@ def run_generalization(project_root: Path, output: Path) -> pd.DataFrame:
 
 if __name__ == "__main__":
     root: Path = Path(__file__).resolve().parents[2]
-    run_generalization(root, root / "output" / "phishing_generalization")
+    run_generalization(root, root / "output" / "experiments" / "phishing_generalization")

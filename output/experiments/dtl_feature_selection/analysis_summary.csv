@@ -1,0 +1,7 @@
+kesimpulan
+"Kontrol 81 fitur, cleaning V3, depth 6: mean CV 0.957299, validation ROC-AUC 0.953936."
+"Pilihan dari CV: gain_top_10 (10 fitur); mean CV 0.962044, delta CV +0.004746; validation ROC-AUC 0.958389."
+"Terbaik di antara subset yang mengurangi fitur: gain_top_10 (10 fitur); mean CV 0.962044, validation ROC-AUC 0.958389, delta validation +0.004453."
+Ranking dinilai dari seluruh 81 fitur terhadap target dan di-fit ulang di tiap training fold. Urutan kolom model tetap mengikuti fitur asli.
+"Information gain marginal bukan signifikansi statistik, sebab-akibat, atau bukti suatu fitur tidak berguna dalam interaksi. Hasil dibatasi oleh kandidat dan depth yang diuji."
+Semua pilihan berasal dari training CV; validation pernah digunakan pada eksperimen terdahulu. Eksperimen ini tidak mengukur skor Kaggle baru.

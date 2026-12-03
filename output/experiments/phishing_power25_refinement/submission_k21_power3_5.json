@@ -1,0 +1,24 @@
+{
+  "candidate": {
+    "name": "power3_5",
+    "simplicity_rank": 4,
+    "configuration": {
+      "recipe": "reference_81",
+      "metric": "manhattan",
+      "k": 21,
+      "distance_power": 3.5
+    }
+  },
+  "user_requested_experimental_export": true,
+  "export_type": "experimental; automatic one-SE decision remains separate",
+  "rows": 3409,
+  "source_features": 81,
+  "submission_sha256": "28e6f6b6b66e2b039f26c3248f589bb902333304a149f1d82ba51b491a0fa25c",
+  "reference_submission_sha256": "efd4480bf663cb67d4c8a10b8c48851a7ccbe9cf37839a3d6d8388d171378f69",
+  "versions": {
+    "numpy": "2.2.5",
+    "pandas": "2.2.3",
+    "scipy": "1.15.2",
+    "scikit-learn": "1.7.1"
+  }
+}

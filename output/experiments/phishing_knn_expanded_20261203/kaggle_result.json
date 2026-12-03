@@ -1,0 +1,13 @@
+{
+  "candidate": "gain_50_k51_p6",
+  "metric": "ROC-AUC",
+  "kaggle_auc_user_reported": 0.98921,
+  "previous_best_auc_user_reported": 0.98779,
+  "absolute_improvement": 0.00142,
+  "source": "user_report",
+  "leaderboard_split": null,
+  "upload_filename_independently_verified": false,
+  "local_submission_file": "output/experiments/phishing_knn_expanded_20261203/submission_knn_expanded.csv",
+  "local_submission_sha256": "92844b0374c8dc39b991a639402342f16fea13d7ec5aa31c4e42b818594f0883",
+  "main_notebook_submission_file": "output/final/submission_knn_scratch.csv"
+}

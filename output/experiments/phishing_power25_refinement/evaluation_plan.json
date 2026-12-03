@@ -1,0 +1,70 @@
+{
+  "reference_kaggle_auc_user_reported": 0.98713,
+  "reference_csv_sha256": "efd4480bf663cb67d4c8a10b8c48851a7ccbe9cf37839a3d6d8388d171378f69",
+  "candidates": [
+    {
+      "name": "reference_098713",
+      "simplicity_rank": 0,
+      "configuration": {
+        "recipe": "reference_81",
+        "metric": "manhattan",
+        "k": 21,
+        "distance_power": 2.5
+      }
+    },
+    {
+      "name": "k25_power2_5",
+      "simplicity_rank": 1,
+      "configuration": {
+        "recipe": "reference_81",
+        "metric": "manhattan",
+        "k": 25,
+        "distance_power": 2.5
+      }
+    },
+    {
+      "name": "power3",
+      "simplicity_rank": 2,
+      "configuration": {
+        "recipe": "reference_81",
+        "metric": "manhattan",
+        "k": 21,
+        "distance_power": 3.0
+      }
+    },
+    {
+      "name": "k17_power2_5",
+      "simplicity_rank": 3,
+      "configuration": {
+        "recipe": "reference_81",
+        "metric": "manhattan",
+        "k": 17,
+        "distance_power": 2.5
+      }
+    },
+    {
+      "name": "power3_5",
+      "simplicity_rank": 4,
+      "configuration": {
+        "recipe": "reference_81",
+        "metric": "manhattan",
+        "k": 21,
+        "distance_power": 3.5
+      }
+    }
+  ],
+  "outer_folds": 5,
+  "outer_seed": 20261210,
+  "inner_folds": 3,
+  "final_selection_folds": 3,
+  "final_selection_seed": 20261216,
+  "selection_rule": "one SE, reference first; never select using outer/holdout/Kaggle scores",
+  "historical_holdout_scored": false,
+  "candidate_pool_is_exploratory": true,
+  "versions": {
+    "numpy": "2.2.5",
+    "pandas": "2.2.3",
+    "scipy": "1.15.2",
+    "scikit-learn": "1.7.1"
+  }
+}

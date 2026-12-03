@@ -1,0 +1,20 @@
+{
+  "selected": {
+    "name": "reference_098687",
+    "simplicity_rank": 0,
+    "configuration": {
+      "recipe": "reference_81",
+      "metric": "manhattan",
+      "k": 21,
+      "distance_power": 2.0
+    }
+  },
+  "selection": {
+    "candidate": "reference_098687",
+    "best_mean": 0.9861639562348535,
+    "best_se": 0.000628348137620135,
+    "eligibility_threshold": 0.9855356080972334
+  },
+  "new_submission_generated": false,
+  "outer_scores_used_for_selection": false
+}

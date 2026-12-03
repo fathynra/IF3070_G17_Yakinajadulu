@@ -1,0 +1,10 @@
+{
+  "candidate": "gain_50_k51_p6",
+  "shortlist": [
+    "gain_45_k51_p6",
+    "missing_quarter_gain_45_k51_p6",
+    "quantiles_1024_gain_45_k51_p6",
+    "gain_50_k51_p6"
+  ],
+  "reference_cv_reproduced": true
+}

@@ -1,0 +1,7 @@
+kesimpulan
+"Kontrol gain_10_depth_6_leaf_5: mean CV 0.962044, validation ROC-AUC 0.958389; skor Kaggle 0.96795 dilaporkan pengguna."
+"Pilihan dari 75 konfigurasi: gain_15_depth_6_leaf_20; mean CV 0.965681, delta CV +0.003637."
+"Pilihan CV: validation ROC-AUC 0.959127, delta validation +0.000738."
+"CSV test: C:\Users\Tyara\Downloads\dai\IF3070_G17_Yakinajadulu\output\experiments\dtl_feature_tuning\submission_dtl_gain_15_depth_6_leaf_20.csv; refit 8021 baris berlabel, 15 fitur, 3409 prediksi test."
+Imputasi dan ranking dipelajari ulang di setiap fold; ranking stump tetap leaf 5 dan depth 1. Model akhir menggunakan parameter pilihan CV.
+Pemilihan hanya dari training CV; validation sudah dilihat sebelumnya. Skor CV pemenang dapat optimistis dan tidak menjamin skor Kaggle meningkat.

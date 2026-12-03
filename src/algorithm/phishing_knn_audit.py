@@ -242,7 +242,7 @@ def predict_audit_bundle(bundle: AuditBundle, features: pd.DataFrame) -> FloatAr
 def run_audit(project_root: Path, output: Path) -> pd.DataFrame:
     # Bandingkan kandidat preprocessing, lalu simpan hasilnya.
     data_directory: Path = project_root / "src" / "dataset" / "klasifikasi_phishing"
-    original_output: Path = project_root / "output" / "knn_tuning"
+    original_output: Path = project_root / "output" / "experiments" / "knn_tuning"
     original_hash: str = hashlib.sha256((original_output / "submission_knn_tuned.csv").read_bytes()).hexdigest()
     raw: pd.DataFrame = pd.read_csv(data_directory / "train.csv", dtype={"id": str})
     if raw["id"].isna().any() or not raw["id"].is_unique or raw["target"].isna().any() or set(raw["target"].unique()) != {0, 1}:
@@ -340,4 +340,4 @@ def run_audit(project_root: Path, output: Path) -> pd.DataFrame:
 
 if __name__ == "__main__":
     root: Path = Path(__file__).resolve().parents[2]
-    run_audit(root, root / "output" / "knn_audit")
+    run_audit(root, root / "output" / "experiments" / "knn_audit")

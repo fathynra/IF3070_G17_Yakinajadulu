@@ -1,0 +1,430 @@
+{
+  "candidates": [
+    {
+      "name": "gain_45_k51_p6",
+      "variant": {
+        "name": "gain_45",
+        "recipe": "reference_81",
+        "feature_count": 45
+      },
+      "k": 51,
+      "power": 6.0
+    },
+    {
+      "name": "gain_45_k51_p8",
+      "variant": {
+        "name": "gain_45",
+        "recipe": "reference_81",
+        "feature_count": 45
+      },
+      "k": 51,
+      "power": 8.0
+    },
+    {
+      "name": "gain_45_k71_p6",
+      "variant": {
+        "name": "gain_45",
+        "recipe": "reference_81",
+        "feature_count": 45
+      },
+      "k": 71,
+      "power": 6.0
+    },
+    {
+      "name": "gain_45_k71_p8",
+      "variant": {
+        "name": "gain_45",
+        "recipe": "reference_81",
+        "feature_count": 45
+      },
+      "k": 71,
+      "power": 8.0
+    },
+    {
+      "name": "gain_50_k51_p6",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 6.0
+    },
+    {
+      "name": "gain_50_k51_p8",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 8.0
+    },
+    {
+      "name": "gain_50_k71_p6",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 71,
+      "power": 6.0
+    },
+    {
+      "name": "gain_50_k71_p8",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 71,
+      "power": 8.0
+    },
+    {
+      "name": "quantiles_1024_gain_45_k51_p6",
+      "variant": {
+        "name": "quantiles_1024_gain_45",
+        "recipe": "quantiles_1024",
+        "feature_count": 45
+      },
+      "k": 51,
+      "power": 6.0
+    },
+    {
+      "name": "quantiles_1024_gain_45_k51_p8",
+      "variant": {
+        "name": "quantiles_1024_gain_45",
+        "recipe": "quantiles_1024",
+        "feature_count": 45
+      },
+      "k": 51,
+      "power": 8.0
+    },
+    {
+      "name": "quantiles_1024_gain_45_k71_p6",
+      "variant": {
+        "name": "quantiles_1024_gain_45",
+        "recipe": "quantiles_1024",
+        "feature_count": 45
+      },
+      "k": 71,
+      "power": 6.0
+    },
+    {
+      "name": "quantiles_1024_gain_45_k71_p8",
+      "variant": {
+        "name": "quantiles_1024_gain_45",
+        "recipe": "quantiles_1024",
+        "feature_count": 45
+      },
+      "k": 71,
+      "power": 8.0
+    },
+    {
+      "name": "quantiles_1024_gain_50_k51_p6",
+      "variant": {
+        "name": "quantiles_1024_gain_50",
+        "recipe": "quantiles_1024",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 6.0
+    },
+    {
+      "name": "quantiles_1024_gain_50_k51_p8",
+      "variant": {
+        "name": "quantiles_1024_gain_50",
+        "recipe": "quantiles_1024",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 8.0
+    },
+    {
+      "name": "quantiles_1024_gain_50_k71_p6",
+      "variant": {
+        "name": "quantiles_1024_gain_50",
+        "recipe": "quantiles_1024",
+        "feature_count": 50
+      },
+      "k": 71,
+      "power": 6.0
+    },
+    {
+      "name": "quantiles_1024_gain_50_k71_p8",
+      "variant": {
+        "name": "quantiles_1024_gain_50",
+        "recipe": "quantiles_1024",
+        "feature_count": 50
+      },
+      "k": 71,
+      "power": 8.0
+    },
+    {
+      "name": "binary_half_gain_45_k51_p6",
+      "variant": {
+        "name": "binary_half_gain_45",
+        "recipe": "binary_half",
+        "feature_count": 45
+      },
+      "k": 51,
+      "power": 6.0
+    },
+    {
+      "name": "binary_half_gain_45_k51_p8",
+      "variant": {
+        "name": "binary_half_gain_45",
+        "recipe": "binary_half",
+        "feature_count": 45
+      },
+      "k": 51,
+      "power": 8.0
+    },
+    {
+      "name": "binary_half_gain_45_k71_p6",
+      "variant": {
+        "name": "binary_half_gain_45",
+        "recipe": "binary_half",
+        "feature_count": 45
+      },
+      "k": 71,
+      "power": 6.0
+    },
+    {
+      "name": "binary_half_gain_45_k71_p8",
+      "variant": {
+        "name": "binary_half_gain_45",
+        "recipe": "binary_half",
+        "feature_count": 45
+      },
+      "k": 71,
+      "power": 8.0
+    },
+    {
+      "name": "binary_half_gain_50_k51_p6",
+      "variant": {
+        "name": "binary_half_gain_50",
+        "recipe": "binary_half",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 6.0
+    },
+    {
+      "name": "binary_half_gain_50_k51_p8",
+      "variant": {
+        "name": "binary_half_gain_50",
+        "recipe": "binary_half",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 8.0
+    },
+    {
+      "name": "binary_half_gain_50_k71_p6",
+      "variant": {
+        "name": "binary_half_gain_50",
+        "recipe": "binary_half",
+        "feature_count": 50
+      },
+      "k": 71,
+      "power": 6.0
+    },
+    {
+      "name": "binary_half_gain_50_k71_p8",
+      "variant": {
+        "name": "binary_half_gain_50",
+        "recipe": "binary_half",
+        "feature_count": 50
+      },
+      "k": 71,
+      "power": 8.0
+    },
+    {
+      "name": "missing_quarter_gain_45_k51_p6",
+      "variant": {
+        "name": "missing_quarter_gain_45",
+        "recipe": "missing_quarter",
+        "feature_count": 45
+      },
+      "k": 51,
+      "power": 6.0
+    },
+    {
+      "name": "missing_quarter_gain_45_k51_p8",
+      "variant": {
+        "name": "missing_quarter_gain_45",
+        "recipe": "missing_quarter",
+        "feature_count": 45
+      },
+      "k": 51,
+      "power": 8.0
+    },
+    {
+      "name": "missing_quarter_gain_45_k71_p6",
+      "variant": {
+        "name": "missing_quarter_gain_45",
+        "recipe": "missing_quarter",
+        "feature_count": 45
+      },
+      "k": 71,
+      "power": 6.0
+    },
+    {
+      "name": "missing_quarter_gain_45_k71_p8",
+      "variant": {
+        "name": "missing_quarter_gain_45",
+        "recipe": "missing_quarter",
+        "feature_count": 45
+      },
+      "k": 71,
+      "power": 8.0
+    },
+    {
+      "name": "missing_quarter_gain_50_k51_p6",
+      "variant": {
+        "name": "missing_quarter_gain_50",
+        "recipe": "missing_quarter",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 6.0
+    },
+    {
+      "name": "missing_quarter_gain_50_k51_p8",
+      "variant": {
+        "name": "missing_quarter_gain_50",
+        "recipe": "missing_quarter",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 8.0
+    },
+    {
+      "name": "missing_quarter_gain_50_k71_p6",
+      "variant": {
+        "name": "missing_quarter_gain_50",
+        "recipe": "missing_quarter",
+        "feature_count": 50
+      },
+      "k": 71,
+      "power": 6.0
+    },
+    {
+      "name": "missing_quarter_gain_50_k71_p8",
+      "variant": {
+        "name": "missing_quarter_gain_50",
+        "recipe": "missing_quarter",
+        "feature_count": 50
+      },
+      "k": 71,
+      "power": 8.0
+    },
+    {
+      "name": "bounded_ratios_gain_45_k51_p6",
+      "variant": {
+        "name": "bounded_ratios_gain_45",
+        "recipe": "bounded_ratios",
+        "feature_count": 45
+      },
+      "k": 51,
+      "power": 6.0
+    },
+    {
+      "name": "bounded_ratios_gain_45_k51_p8",
+      "variant": {
+        "name": "bounded_ratios_gain_45",
+        "recipe": "bounded_ratios",
+        "feature_count": 45
+      },
+      "k": 51,
+      "power": 8.0
+    },
+    {
+      "name": "bounded_ratios_gain_45_k71_p6",
+      "variant": {
+        "name": "bounded_ratios_gain_45",
+        "recipe": "bounded_ratios",
+        "feature_count": 45
+      },
+      "k": 71,
+      "power": 6.0
+    },
+    {
+      "name": "bounded_ratios_gain_45_k71_p8",
+      "variant": {
+        "name": "bounded_ratios_gain_45",
+        "recipe": "bounded_ratios",
+        "feature_count": 45
+      },
+      "k": 71,
+      "power": 8.0
+    },
+    {
+      "name": "bounded_ratios_gain_50_k51_p6",
+      "variant": {
+        "name": "bounded_ratios_gain_50",
+        "recipe": "bounded_ratios",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 6.0
+    },
+    {
+      "name": "bounded_ratios_gain_50_k51_p8",
+      "variant": {
+        "name": "bounded_ratios_gain_50",
+        "recipe": "bounded_ratios",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 8.0
+    },
+    {
+      "name": "bounded_ratios_gain_50_k71_p6",
+      "variant": {
+        "name": "bounded_ratios_gain_50",
+        "recipe": "bounded_ratios",
+        "feature_count": 50
+      },
+      "k": 71,
+      "power": 6.0
+    },
+    {
+      "name": "bounded_ratios_gain_50_k71_p8",
+      "variant": {
+        "name": "bounded_ratios_gain_50",
+        "recipe": "bounded_ratios",
+        "feature_count": 50
+      },
+      "k": 71,
+      "power": 8.0
+    }
+  ],
+  "reference": {
+    "name": "gain_50_k51_p6",
+    "variant": {
+      "name": "gain_50",
+      "recipe": "reference_81",
+      "feature_count": 50
+    },
+    "k": 51,
+    "power": 6.0
+  },
+  "baseline_kaggle_auc_user_reported": 0.98921,
+  "baseline_submission_sha256": "92844b0374c8dc39b991a639402342f16fea13d7ec5aa31c4e42b818594f0883",
+  "screen_folds": 3,
+  "screen_seed": 1729,
+  "shortlist_size": 3,
+  "confirmation_folds": 5,
+  "confirmation_seed": 20261202,
+  "robustness_folds": 5,
+  "robustness_seed": 20261205,
+  "selection_rule": "Positive mean AUC delta and >=4/5 confirmation wins; same candidate needs positive delta and >=3/5 robustness wins, otherwise retain baseline.",
+  "validation_used_for_selection": false,
+  "kaggle_test_used_for_selection": false,
+  "cv_uses_shared_training_pool": true,
+  "validation_is_historical": true,
+  "preprocessing": "Scratch mode/median, information gain, uniform quantiles, Manhattan neighbors, distance-power voting.",
+  "train_sha256": "482d24bc816aa12e40f8105f1742ce9c6dafeceb208248e394468249eddced1d"
+}

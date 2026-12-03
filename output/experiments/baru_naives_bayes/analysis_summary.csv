@@ -1,0 +1,10 @@
+kesimpulan
+Baseline teman: ROC-AUC 0.802380; cleaning DTL: 0.809705; delta cleaning +0.007325.
+"Pilihan CV training: pca_full, smoothing=10; mean CV 0.952943; validation 0.945361."
+"Terbaik tanpa PCA: cleaned_scaled (CV 0.951297, validation 0.943394)."
+"Terbaik PCA reduksi: pca_99 (CV 0.952930, validation 0.945347); delta validation vs terbaik tanpa PCA +0.001953."
+DTL depth 6: mean CV 0.957299; validation 0.953936; delta GNB pilihan vs DTL -0.008575.
+"Keputusan kelas bawaan GNB pilihan: accuracy 0.5178, macro-F1 0.3760; DTL accuracy 0.8984. Optimasi ROC-AUC tidak mengoptimalkan threshold atau kalibrasi."
+"Threshold 0.42780064 dari OOF training menghasilkan accuracy validation 0.8798, macro-F1 0.8797; ROC-AUC tetap 0.945361. Ini belum melakukan kalibrasi probabilitas."
+"Cleaning domain dapat dipakai bersama; tuning representasi/smoothing harus dinilai khusus untuk GNB. PCA dipilih berdasarkan CV, bukan semata-mata jumlah fitur atau persentase variansi."
+Fitur biner tetap dimodelkan Gaussian. Kombinasi Bernoulli untuk indikator dan Gaussian untuk kontinu adalah eksperimen model berbeda yang belum dikerjakan di sini.

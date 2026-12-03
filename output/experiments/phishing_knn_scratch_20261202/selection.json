@@ -1,0 +1,86 @@
+{
+  "selected": {
+    "name": "gain_60_k31_p4",
+    "variant": {
+      "name": "gain_60",
+      "recipe": "reference_81",
+      "feature_count": 60
+    },
+    "k": 31,
+    "power": 4.0
+  },
+  "reference": {
+    "name": "reference_81_k21_p3.5",
+    "variant": {
+      "name": "reference_81",
+      "recipe": "reference_81",
+      "feature_count": null
+    },
+    "k": 21,
+    "power": 3.5
+  },
+  "shortlist": [
+    {
+      "name": "gain_60_k31_p4",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "gain_40_k31_p4",
+      "variant": {
+        "name": "gain_40",
+        "recipe": "reference_81",
+        "feature_count": 40
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "reference_81_k31_p4",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "quantiles_1024_k31_p4",
+      "variant": {
+        "name": "quantiles_1024",
+        "recipe": "quantiles_1024",
+        "feature_count": null
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "reference_81_k21_p3.5",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.5
+    },
+    {
+      "name": "reference_81_k21_p3",
+      "variant": {
+        "name": "reference_81",
+        "recipe": "reference_81",
+        "feature_count": null
+      },
+      "k": 21,
+      "power": 3.0
+    }
+  ],
+  "new_candidate_selected": true,
+  "selection_uses_validation_or_kaggle": false
+}

@@ -1,0 +1,298 @@
+{
+  "candidates": [
+    {
+      "name": "gain_50_k31_p4",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "gain_50_k31_p5",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 31,
+      "power": 5.0
+    },
+    {
+      "name": "gain_50_k31_p6",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 31,
+      "power": 6.0
+    },
+    {
+      "name": "gain_50_k41_p4",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 41,
+      "power": 4.0
+    },
+    {
+      "name": "gain_50_k41_p5",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 41,
+      "power": 5.0
+    },
+    {
+      "name": "gain_50_k41_p6",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 41,
+      "power": 6.0
+    },
+    {
+      "name": "gain_50_k51_p4",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 4.0
+    },
+    {
+      "name": "gain_50_k51_p5",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 5.0
+    },
+    {
+      "name": "gain_50_k51_p6",
+      "variant": {
+        "name": "gain_50",
+        "recipe": "reference_81",
+        "feature_count": 50
+      },
+      "k": 51,
+      "power": 6.0
+    },
+    {
+      "name": "gain_60_k31_p4",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "gain_60_k31_p5",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 31,
+      "power": 5.0
+    },
+    {
+      "name": "gain_60_k31_p6",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 31,
+      "power": 6.0
+    },
+    {
+      "name": "gain_60_k41_p4",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 41,
+      "power": 4.0
+    },
+    {
+      "name": "gain_60_k41_p5",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 41,
+      "power": 5.0
+    },
+    {
+      "name": "gain_60_k41_p6",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 41,
+      "power": 6.0
+    },
+    {
+      "name": "gain_60_k51_p4",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 51,
+      "power": 4.0
+    },
+    {
+      "name": "gain_60_k51_p5",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 51,
+      "power": 5.0
+    },
+    {
+      "name": "gain_60_k51_p6",
+      "variant": {
+        "name": "gain_60",
+        "recipe": "reference_81",
+        "feature_count": 60
+      },
+      "k": 51,
+      "power": 6.0
+    },
+    {
+      "name": "gain_70_k31_p4",
+      "variant": {
+        "name": "gain_70",
+        "recipe": "reference_81",
+        "feature_count": 70
+      },
+      "k": 31,
+      "power": 4.0
+    },
+    {
+      "name": "gain_70_k31_p5",
+      "variant": {
+        "name": "gain_70",
+        "recipe": "reference_81",
+        "feature_count": 70
+      },
+      "k": 31,
+      "power": 5.0
+    },
+    {
+      "name": "gain_70_k31_p6",
+      "variant": {
+        "name": "gain_70",
+        "recipe": "reference_81",
+        "feature_count": 70
+      },
+      "k": 31,
+      "power": 6.0
+    },
+    {
+      "name": "gain_70_k41_p4",
+      "variant": {
+        "name": "gain_70",
+        "recipe": "reference_81",
+        "feature_count": 70
+      },
+      "k": 41,
+      "power": 4.0
+    },
+    {
+      "name": "gain_70_k41_p5",
+      "variant": {
+        "name": "gain_70",
+        "recipe": "reference_81",
+        "feature_count": 70
+      },
+      "k": 41,
+      "power": 5.0
+    },
+    {
+      "name": "gain_70_k41_p6",
+      "variant": {
+        "name": "gain_70",
+        "recipe": "reference_81",
+        "feature_count": 70
+      },
+      "k": 41,
+      "power": 6.0
+    },
+    {
+      "name": "gain_70_k51_p4",
+      "variant": {
+        "name": "gain_70",
+        "recipe": "reference_81",
+        "feature_count": 70
+      },
+      "k": 51,
+      "power": 4.0
+    },
+    {
+      "name": "gain_70_k51_p5",
+      "variant": {
+        "name": "gain_70",
+        "recipe": "reference_81",
+        "feature_count": 70
+      },
+      "k": 51,
+      "power": 5.0
+    },
+    {
+      "name": "gain_70_k51_p6",
+      "variant": {
+        "name": "gain_70",
+        "recipe": "reference_81",
+        "feature_count": 70
+      },
+      "k": 51,
+      "power": 6.0
+    }
+  ],
+  "reference": {
+    "name": "gain_60_k31_p4",
+    "variant": {
+      "name": "gain_60",
+      "recipe": "reference_81",
+      "feature_count": 60
+    },
+    "k": 31,
+    "power": 4.0
+  },
+  "screen_folds": 3,
+  "screen_seed": 1729,
+  "shortlist_size": 3,
+  "confirmation_folds": 5,
+  "confirmation_seed": 20261202,
+  "robustness_folds": 5,
+  "robustness_seed": 20261203,
+  "selection_rule": "Positive mean AUC delta and >=4/5 confirmation wins; same candidate needs positive delta and >=3/5 robustness wins, otherwise retain baseline.",
+  "validation_used_for_selection": false,
+  "kaggle_test_used_for_selection": false,
+  "cv_uses_shared_training_pool": true,
+  "validation_is_historical": true,
+  "preprocessing": "Scratch mode/median, information gain, uniform quantiles, Manhattan neighbors, distance-power voting.",
+  "train_sha256": "482d24bc816aa12e40f8105f1742ce9c6dafeceb208248e394468249eddced1d"
+}

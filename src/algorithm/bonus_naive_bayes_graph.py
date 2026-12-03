@@ -11,7 +11,7 @@ from naive_bayes import GaussianNaiveBayes
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "dataset" / "klasifikasi_phishing" / "train.csv"
-OUT_PATH = ROOT.parent / "output" / "naive_bayes_graph.png"
+OUT_PATH = ROOT.parent / "output" / "experiments" / "naive_bayes_baseline" / "naive_bayes_graph.png"
 
 
 def plot_bayesian_network():

@@ -1,0 +1,3 @@
+model,roc_auc,accuracy
+KNN kelompok + preprocessing scratch,0.9869672698813964,0.9526479750778816
+KNN sklearn + preprocessing scratch,0.9869672698813964,0.9526479750778816

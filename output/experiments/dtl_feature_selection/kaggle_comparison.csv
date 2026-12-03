@@ -1,0 +1,3 @@
+model,features,max_depth,roc_auc_kaggle,delta_vs_v3,source
+V3 all_cleaned,81,6,0.96237,0.00000,user_reported
+gain_top_10 all_cleaned,10,6,0.96795,0.00558,user_reported

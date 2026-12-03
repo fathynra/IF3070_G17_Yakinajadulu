@@ -1,0 +1,35 @@
+{
+  "selected": {
+    "name": "gain_50_k51_p6",
+    "variant": {
+      "name": "gain_50",
+      "recipe": "reference_81",
+      "feature_count": 50
+    },
+    "k": 51,
+    "power": 6.0
+  },
+  "reference": {
+    "name": "gain_50_k51_p6",
+    "variant": {
+      "name": "gain_50",
+      "recipe": "reference_81",
+      "feature_count": 50
+    },
+    "k": 51,
+    "power": 6.0
+  },
+  "provisional": {
+    "name": "gain_50_k51_p6",
+    "variant": {
+      "name": "gain_50",
+      "recipe": "reference_81",
+      "feature_count": 50
+    },
+    "k": 51,
+    "power": 6.0
+  },
+  "new_candidate_selected": false,
+  "selection_uses_validation_or_kaggle": false,
+  "robustness_is_independent_test": false
+}

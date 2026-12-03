@@ -1,0 +1,61 @@
+{
+  "candidates": [
+    {
+      "name": "reference_81",
+      "simplicity_rank": 0,
+      "configuration": {
+        "recipe": "reference_81",
+        "metric": "manhattan",
+        "k": 11,
+        "distance_power": 1.0
+      }
+    },
+    {
+      "name": "model_only",
+      "simplicity_rank": 1,
+      "configuration": {
+        "recipe": "reference_81",
+        "metric": "manhattan",
+        "k": 21,
+        "distance_power": 2.0
+      }
+    },
+    {
+      "name": "missing_indicators",
+      "simplicity_rank": 2,
+      "configuration": {
+        "recipe": "missing_quarter",
+        "metric": "manhattan",
+        "k": 21,
+        "distance_power": 2.0
+      }
+    },
+    {
+      "name": "categories_missing",
+      "simplicity_rank": 3,
+      "configuration": {
+        "recipe": "categories_missing",
+        "metric": "manhattan",
+        "k": 21,
+        "distance_power": 2.0
+      }
+    }
+  ],
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "outer_seed": 20261130,
+  "final_selection_folds": 5,
+  "final_selection_seed": 20261201,
+  "selection_rule": "best mean minus best fold SD/sqrt(folds), then predefined simplicity rank",
+  "historical_holdout_is_not_blind": true,
+  "candidate_pool_previously_explored": true,
+  "train_sha256": "482d24bc816aa12e40f8105f1742ce9c6dafeceb208248e394468249eddced1d",
+  "original_submission_sha256": "ca7ea54f84f3958802786f63f5b3653a5e986bf49fbd95a0fc38e673109ea245",
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.15.2",
+    "scikit-learn": "1.7.1",
+    "matplotlib": "3.10.7"
+  }
+}

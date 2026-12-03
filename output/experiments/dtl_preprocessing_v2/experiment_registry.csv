@@ -1,0 +1,3 @@
+run,validation_auc,kaggle_auc,status
+baseline_v1,0.9498869554685291,0.95227,Kaggle score reported by user
+preprocessing_v2,0.946319375646357,0.95636,Kaggle score reported by user

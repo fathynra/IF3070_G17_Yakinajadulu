@@ -1,0 +1,2 @@
+candidate,roc_auc_mean,roc_auc_std,accuracy_mean,f1_macro_mean,folds,dimensions_min,dimensions_max,mean_delta_vs_reference,positive_folds
+gain_50_k51_p6,0.9892989977463553,0.002557979747879271,0.9512179398460093,0.9512116870866965,5,50,50,0.0,0

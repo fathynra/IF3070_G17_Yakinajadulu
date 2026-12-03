@@ -1,0 +1,36 @@
+{
+  "reference": {
+    "recipe": "reference_81",
+    "metric": "manhattan",
+    "k": 11,
+    "distance_power": 1.0
+  },
+  "selected": {
+    "recipe": "categories_missing",
+    "metric": "manhattan",
+    "k": 21,
+    "distance_power": 2.0
+  },
+  "confirmation_candidates": [
+    {
+      "recipe": "reference_81",
+      "metric": "manhattan",
+      "k": 11,
+      "distance_power": 1.0
+    },
+    {
+      "recipe": "categories_missing",
+      "metric": "manhattan",
+      "k": 21,
+      "distance_power": 2.0
+    },
+    {
+      "recipe": "missing_quarter",
+      "metric": "manhattan",
+      "k": 21,
+      "distance_power": 2.0
+    }
+  ],
+  "reference_kaggle_auc_user_reported": 0.98265,
+  "original_submission_sha256": "ca7ea54f84f3958802786f63f5b3653a5e986bf49fbd95a0fc38e673109ea245"
+}

@@ -1,0 +1,18 @@
+{
+  "candidate": {
+    "name": "model_only",
+    "simplicity_rank": 1,
+    "configuration": {
+      "recipe": "reference_81",
+      "metric": "manhattan",
+      "k": 21,
+      "distance_power": 2.0
+    }
+  },
+  "selection": {
+    "candidate": "model_only",
+    "best_mean": 0.9865289565351514,
+    "best_se": 0.0015032373584638126,
+    "eligibility_threshold": 0.9850257191766876
+  }
+}
