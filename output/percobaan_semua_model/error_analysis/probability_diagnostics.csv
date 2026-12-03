@@ -1,0 +1,4 @@
+model,below_1e_6,above_1_minus_1e_6,wrong_score_ge_0_99,brier_score
+KNN,406,437,9,0.05569387904918828
+DTL,194,253,10,0.07544792862196795
+Naive Bayes,223,338,88,0.11622750373639447

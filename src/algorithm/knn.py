@@ -1,5 +1,7 @@
 import numpy as np
-from utils import save_model, load_model
+from sklearn.neighbors import KNeighborsClassifier
+
+from algorithm.utils import save_model, load_model
 
 #knn from scratch
 #intinya kan cari yang mirip sama data lain yang ada
@@ -89,8 +91,6 @@ class KNN:
 
 
 #knn with scikit learn
-from sklearn.neighbors import KNeighborsClassifier
-
 class KNNScikitLearn(KNeighborsClassifier):
     def __init__(self, n_neighbors=5, weights="uniform", metric="minkowski", p=2):
         super().__init__(

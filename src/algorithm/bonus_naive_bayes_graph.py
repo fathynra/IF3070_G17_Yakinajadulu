@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import textwrap
 import matplotlib.patches as mpatches
@@ -7,105 +6,123 @@ import numpy as np
 import pandas as pd
 from sklearn.impute import SimpleImputer
 from sklearn.model_selection import train_test_split
-from naive_bayes import GaussianNaiveBayes
+from naive_bayes import NaiveBayes
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = ROOT / "dataset" / "klasifikasi_phishing" / "train.csv"
-OUT_PATH = ROOT.parent / "output" / "naive_bayes_graph.png"
+SRC_DIR = Path(__file__).resolve().parents[1]
+DATA_PATH = SRC_DIR / "dataset" / "klasifikasi_phishing" / "train.csv"
+OUT_PATH = SRC_DIR.parent / "output" / "naive_bayes_graph.png"
 
-
+#GRAPH NB
+# Visualisasi graf probabilistik terinspirasi dari Nature Scientific Reports (https://www.nature.com/articles/s41598-025-10291-9)
 def plot_bayesian_network():
-    # load data dan training model
-    df = pd.read_csv(DATA_PATH)
-    feat_df = df.drop(columns=["id", "target"], errors="ignore").select_dtypes(include=[np.number])
-    feat_names = list(feat_df.columns)
-    y = df["target"].values
+    data = pd.read_csv(DATA_PATH)
+    features = data.drop(columns=["id", "target"], errors="ignore")
+    features = features.select_dtypes(include=[np.number])
+    labels = data["target"].to_numpy()
+    X_train_raw, _, y_train, _ = train_test_split(
+        features, labels, test_size=0.2, random_state=42, stratify=labels
+    )
 
-    X_tr_raw, _, y_tr, _ = train_test_split(feat_df, y, test_size=0.2, random_state=42, stratify=y)
-    X = SimpleImputer(strategy="median").fit_transform(X_tr_raw)
+    imputer = SimpleImputer(strategy="median")
+    X_train = imputer.fit_transform(X_train_raw)
+    X_cat = np.empty((len(X_train), 0), dtype=object)
 
-    model = GaussianNaiveBayes(var_smoothing=1e-9).fit(X, y_tr)
+    model = NaiveBayes(var_smoothing=1e-9).fit(X_train, X_cat, y_train)
+    negative_idx = np.where(model.classes == 0)[0][0]
+    positive_idx = np.where(model.classes == 1)[0][0]
 
-    # ambil 12 fitur dengan Fisher Score tertinggi
-    fisher = np.abs(model.feature_mean[1] - model.feature_mean[0]) / (np.sqrt(model.feature_variance[1] + model.feature_variance[0]) + 1e-9)
-    top_idx = np.argsort(fisher)[::-1][:12]
-    top_names = [feat_names[i] for i in top_idx]
+    fisher = np.abs(model.theta_[positive_idx] - model.theta_[negative_idx]) / (
+        np.sqrt(model.var_[positive_idx] + model.var_[negative_idx]) + 1e-9
+    )
+    top_idx = np.argsort(fisher)[::-1][:min(12, len(fisher))]
+    top_names = [features.columns[i] for i in top_idx]
 
-    # peluang fitur terhadap phishing dan korelasi antarfitur
-    p_val = [float(np.mean(X[y_tr == 1, i] == 1.0 if set(np.unique(X[:, i])).issubset({0, 1}) else X[y_tr == 1, i] > np.median(X[:, i]))) for i in top_idx]
-    corr = np.corrcoef(X[:, top_idx], rowvar=False)
+    p_values = []
+    for i in top_idx:
+        column = X_train[:, i]
+        positive_values = column[y_train == 1]
+        if set(np.unique(column)).issubset({0, 1}):
+            p_values.append(float(np.mean(positive_values == 1)))
+        else:
+            p_values.append(float(np.mean(positive_values > np.median(column))))
+    correlation = np.atleast_2d(np.corrcoef(X_train[:, top_idx], rowvar=False))
 
-    # mengelompokkan fitur
-    def get_cat(n):
-        if any(k in n for k in ("url", "hostname", "kata", "path", "panjang")): return "URL"
-        if any(k in n for k in ("domain", "lalu_lintas", "registrasi", "usia")): return "Domain"
+    def get_category(name):
+        if any(word in name for word in ("url", "hostname", "kata", "path", "panjang")):
+            return "URL"
+        if any(word in name for word in ("domain", "lalu_lintas", "registrasi", "usia")):
+            return "Domain"
         return "Konten"
 
-    # posisi tiap fitur di grafik
-    pos = {}
-    coords = {
-        "URL": [(-4.2, 3.2), (-2.0, 3.8), (-4.5, 1.0), (-2.2, 1.4)],
-        "Konten": [(1.2, 3.6), (3.8, 3.0), (4.5, 0.8), (2.2, 1.2), (4.2, -1.6)],
-        "Domain": [(-4.2, -1.8), (-2.2, -2.8), (-4.0, -3.8)]
-    }
-    for cat, pt_list in coords.items():
-        for n, pt in zip([n for n in top_names if get_cat(n) == cat], pt_list):
-            pos[n] = pt
-    pos["Target"] = (0.5, -2.5)
-
+    positions = {}
+    for i, name in enumerate(top_names):
+        angle = 2 * np.pi * i / max(len(top_names), 1) - np.pi / 2
+        positions[name] = (3.8 * np.cos(angle), 3.0 * np.sin(angle))
+    positions["Target"] = (0, 0)
     colors = {"URL": "#90EE90", "Konten": "#FFA500", "Domain": "#D3D3D3", "Target": "#F5F5DC"}
 
-    # membuat grafik
     fig, ax = plt.subplots(figsize=(14, 10), dpi=300)
-    ax.set_xlim(-5.8, 5.8); ax.set_ylim(-4.8, 4.8); ax.axis("off")
+    ax.set_xlim(-5.4, 5.4)
+    ax.set_ylim(-4.4, 4.4)
+    ax.axis("off")
 
-    # hubungan fitur dengan target
-    for n in top_names:
-        ax.annotate("", xy=pos["Target"], xytext=pos[n],
-                    arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.0, alpha=0.65, shrinkA=32, shrinkB=38, mutation_scale=13), zorder=1)
+    for name in top_names:
+        ax.annotate(
+            "", xy=positions["Target"], xytext=positions[name],
+            arrowprops=dict(
+                arrowstyle="-|>", color="#555555", lw=1.0, alpha=0.65,
+                shrinkA=32, shrinkB=38, mutation_scale=13
+            ), zorder=1
+        )
 
-    # hubungan antarfitur dengan korelasi minimal 0.25
-    for a in range(12):
-        for b in range(a + 1, 12):
-            r = corr[a, b]
-            if abs(r) >= 0.25:
-                ax.annotate("", xy=pos[top_names[a]], xytext=pos[top_names[b]],
-                            arrowprops=dict(arrowstyle="-|>", color="#1A365D" if r > 0 else "#C53030",
-                                            lw=1.8, alpha=0.9, shrinkA=32, shrinkB=32, connectionstyle="arc3,rad=0.12", mutation_scale=15), zorder=2)
+    for a in range(len(top_names)):
+        for b in range(a + 1, len(top_names)):
+            value = correlation[a, b]
+            if np.isfinite(value) and abs(value) >= 0.25:
+                ax.annotate(
+                    "", xy=positions[top_names[a]], xytext=positions[top_names[b]],
+                    arrowprops=dict(
+                        arrowstyle="-|>", color="#1A365D" if value > 0 else "#C53030",
+                        lw=1.5, alpha=0.8, shrinkA=32, shrinkB=32,
+                        connectionstyle="arc3,rad=0.12", mutation_scale=13
+                    ), zorder=2
+                )
 
-    # menampilkan fitur dan peluangnya
-    for n, p in zip(top_names, p_val):
-        x, y = pos[n]
-        lbl = "\n".join(textwrap.wrap(n.replace("_", " ").title(), width=15))
-        ax.scatter(x, y, s=4200, color=colors[get_cat(n)], edgecolors="#333333", lw=1.2, zorder=3)
-        ax.text(x, y + 0.14, lbl, ha="center", va="center", fontsize=8, fontweight="bold", color="#111", zorder=4)
-        ax.text(x, y - 0.58, f"P = {p:.2f}", ha="center", va="center", fontsize=8.5, color="#222", zorder=4)
+    for name, probability in zip(top_names, p_values):
+        x, y = positions[name]
+        label = "\n".join(textwrap.wrap(name.replace("_", " ").title(), width=15))
+        ax.scatter(
+            x, y, s=3600, color=colors[get_category(name)],
+            edgecolors="#333333", lw=1.2, zorder=3
+        )
+        ax.text(x, y + 0.12, label, ha="center", va="center", fontsize=8, fontweight="bold", zorder=4)
+        ax.text(x, y - 0.5, f"P = {probability:.2f}", ha="center", va="center", fontsize=8, zorder=4)
 
-    # menampilkan target phishing
-    tx, ty = pos["Target"]
-    ax.scatter(tx, ty, s=5800, color=colors["Target"], edgecolors="#8B0000", lw=2.2, zorder=3)
-    ax.text(tx, ty + 0.15, "Target\n(Phishing)", ha="center", va="center", fontsize=9.5, fontweight="bold", color="#8B0000", zorder=4)
-    ax.text(tx, ty - 0.62, f"P = {np.mean(y_tr == 1):.2f}", ha="center", va="center", fontsize=8.8, fontweight="bold", color="#333", zorder=4)
+    ax.scatter(0, 0, s=5200, color=colors["Target"], edgecolors="#8B0000", lw=2, zorder=3)
+    ax.text(0, 0.1, "Target\n(Phishing)", ha="center", va="center", fontsize=9, fontweight="bold", color="#8B0000", zorder=4)
+    ax.text(0, -0.55, f"P = {np.mean(y_train == 1):.2f}", ha="center", va="center", fontsize=8, zorder=4)
+    ax.set_title(
+        "Hubungan Fitur dan Target pada Klasifikasi Phishing\n"
+        "(Korelasi antarfitur |r| >= 0.25)",
+        fontsize=13, fontweight="bold", pad=12
+    )
 
-    # judul dan legenda
-    ax.set_title("Bayesian Network untuk Klasifikasi Situs Phishing\n(Hubungan Antarfitur |r| ≥ 0.25 dan Variabel Kelas Target)",
-                 fontsize=13, fontweight="bold", pad=12)
     handles = [
-        mpatches.Patch(facecolor=colors["URL"], edgecolor="#333", label="Fitur Struktur URL"),
-        mpatches.Patch(facecolor=colors["Konten"], edgecolor="#333", label="Fitur Konten & Hyperlink"),
-        mpatches.Patch(facecolor=colors["Domain"], edgecolor="#333", label="Fitur Domain & Trafik"),
-        mpatches.Patch(facecolor=colors["Target"], edgecolor="#8B0000", label="Variabel Kelas (Target)"),
-        plt.Line2D([0], [0], color="#1A365D", lw=1.8, label="Dependensi Antarfitur (r > 0)"),
-        plt.Line2D([0], [0], color="#C53030", lw=1.8, label="Dependensi Antarfitur (r < 0)"),
-        plt.Line2D([0], [0], color="#555", lw=1.0, label="Hubungan Fitur → Target"),
+        mpatches.Patch(facecolor=colors["URL"], edgecolor="#333", label="Struktur URL"),
+        mpatches.Patch(facecolor=colors["Konten"], edgecolor="#333", label="Konten dan hyperlink"),
+        mpatches.Patch(facecolor=colors["Domain"], edgecolor="#333", label="Domain dan trafik"),
+        mpatches.Patch(facecolor=colors["Target"], edgecolor="#8B0000", label="Target"),
+        plt.Line2D([0], [0], color="#1A365D", lw=1.5, label="Korelasi positif"),
+        plt.Line2D([0], [0], color="#C53030", lw=1.5, label="Korelasi negatif"),
+        plt.Line2D([0], [0], color="#555", lw=1.0, label="Fitur ke Target"),
     ]
-    ax.legend(handles=handles, loc="lower right", frameon=True, fontsize=8.2, ncol=2)
+    ax.legend(handles=handles, loc="lower right", frameon=True, fontsize=8, ncol=2)
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     plt.tight_layout()
     plt.savefig(OUT_PATH, bbox_inches="tight", dpi=300)
     plt.close()
-    print(f"Graf Bayesian Network berhasil disimpan ke: {OUT_PATH}")
+    print(f"Graf Naive Bayes tersimpan di: {OUT_PATH}")
 
 
 if __name__ == "__main__":
